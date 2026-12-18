@@ -24,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-x&msd6n+1cgp46$-3(qn+*wpy60b_ay%5n-ddvt4qbq^9$%vkh'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
 ALLOWED_HOSTS = [
     "pitara-zmor.onrender.com",
     "localhost",
