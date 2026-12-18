@@ -1,0 +1,163 @@
+
+.personalize-page {
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 10px 24px;
+  background: #fbfaef;
+  color: #111;
+  font-family: "Courier New", monospace;
+  display: flex;
+  flex-direction: column;
+}
+
+.personalize-header {
+  text-align: center;
+  margin: 4px 0 65px;
+}
+
+.personalize-header h1 {
+  margin: 0;
+  color: #57443f;
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: clamp(34px, 8vw, 42px);
+  font-weight: 400;
+}
+
+.card-writing-section h2 {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin: 0 0 36px;
+}
+
+.card-message {
+  display: block;
+  width: 100%;
+  min-height: 290px;
+  box-sizing: border-box;
+  resize: vertical;
+  border: 2px solid #171717;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  padding: 26px 28px;
+  font-family: "Courier New", monospace;
+  font-size: 18px;
+  line-height: 1.45;
+  color: #777;
+}
+
+.card-message:focus,
+.email-section input:focus {
+  outline: 1px solid #777;
+  outline-offset: 2px;
+}
+
+.message-counter {
+  text-align: right;
+  color: #777;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.email-section {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.email-section label {
+  text-align: center;
+  font-size: 17px;
+  letter-spacing: 0.5px;
+}
+
+.email-section label span {
+  color: #777;
+}
+
+.email-section input {
+  width: 100%;
+  height: 47px;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  background: #fff;
+  border: 2px solid #171717;
+  border-radius: 0;
+  font-family: "Courier New", monospace;
+  font-size: 16px;
+  color: #222;
+}
+
+.email-section input::placeholder {
+  color: #888;
+}
+
+.updates-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.updates-section label {
+  font-size: 15px;
+  line-height: 1.4;
+  max-width: 300px;
+}
+
+.updates-section input {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  accent-color: #111;
+  cursor: pointer;
+}
+
+.personalize-footer {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 55px;
+}
+
+.personalize-button {
+  width: 104px;
+  min-height: 56px;
+  border: 2px solid #171717;
+  border-radius: 0;
+  font-family: "Courier New", monospace;
+  font-size: 16px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.personalize-button:hover {
+  transform: translateY(-2px);
+}
+
+.personalize-back {
+  background: transparent;
+  color: #111;
+}
+
+.personalize-next {
+  background: #050505;
+  color: #fff;
+}
+
+@media (min-width: 600px) {
+  .personalize-page {
+    max-width: 480px;
+    min-height: 95vh;
+    margin: 20px auto;
+    border: 1px solid #e6e1d5;
+    padding: 18px 20px 28px;
+  }
+}

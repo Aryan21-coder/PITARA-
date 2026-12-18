@@ -1,0 +1,148 @@
+
+import { useState } from "react";
+import "./../styles/ArrangeBouquet.css";
+
+const greeneryStyles = [
+  { name: "Classic Greenery", icon: "🌿" },
+  { name: "Soft Eucalyptus", icon: "🍃" },
+  { name: "Tropical Greenery", icon: "🌴" },
+];
+
+function ArrangeBouquet({ flowers = [], onBack, onNext }) {
+  const [arrangement, setArrangement] = useState(0);
+  const [greenery, setGreenery] = useState(0);
+
+  // Convert selected flower quantities into individual flowers.
+  const bouquetFlowers = flowers.flatMap((flower, index) => {
+    const quantity = Math.max(0, Number(flower.quantity) || 0);
+
+    return Array.from({ length: quantity }, (_, i) => ({
+      ...flower,
+      id: `${index}-${i}`,
+      displayName: flower.name || flower.title || flower.label || "Flower",
+    }));
+  });
+
+  const totalFlowers = bouquetFlowers.length;
+
+  const estimatedPrice = flowers.reduce((total, flower) => {
+    return total + (Number(flower.price) || 0) * (Number(flower.quantity) || 0);
+  }, 0);
+
+  const greeneryIcons = {
+    0: ["🌿", "🍃", "🌱"],
+    1: ["🍃", "🌿", "🍃"],
+    2: ["🌴", "🌿", "🌱"],
+  };
+
+  const changeArrangement = () => {
+    setArrangement((previous) => (previous + 1) % 4);
+  };
+
+  const changeGreenery = () => {
+    setGreenery((previous) => (previous + 1) % greeneryStyles.length);
+  };
+
+  const handleNext = () => {
+    onNext?.({
+      flowers,
+      greenery: greeneryStyles[greenery].name,
+      arrangement,
+      estimatedPrice,
+    });
+  };
+
+  return (
+    <main className="arrange-page">
+      <header className="arrange-header">
+        <h1>Dearly Bouquet</h1>
+      </header>
+
+      <section className="arrange-controls">
+        <h2>CUSTOMIZE YOUR BOUQUET</h2>
+
+        <button
+          className="arrange-button arrange-button-filled"
+          onClick={changeArrangement}
+        >
+          TRY A NEW ARRANGEMENT
+        </button>
+
+        <button
+          className="arrange-button arrange-button-outline"
+          onClick={changeGreenery}
+        >
+          CHANGE GREENERY
+        </button>
+
+        <p className="greenery-label">
+          {greeneryStyles[greenery].name}
+        </p>
+      </section>
+
+      <section className="bouquet-stage">
+        {totalFlowers > 0 ? (
+          <>
+            <div className={`bouquet-art arrangement-${arrangement}`}>
+              <div className="bouquet-greenery">
+                {Array.from({ length: Math.max(5, totalFlowers + 2) }, (_, i) => (
+                  <span
+                    key={i}
+                    className={`greenery-leaf leaf-${i % 6}`}
+                  >
+                    {greeneryIcons[greenery][i % greeneryIcons[greenery].length]}
+                  </span>
+                ))}
+              </div>
+
+              <div className="bouquet-flowers">
+                {bouquetFlowers.map((flower, index) => (
+                  <div
+                    className={`bouquet-flower flower-position-${index % 9}`}
+                    key={flower.id}
+                    title={flower.displayName}
+                  >
+                    <span>{flower.emoji || "🌸"}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <p className="bouquet-count">
+              YOUR BOUQUET · {totalFlowers} FLOWERS
+            </p>
+          </>
+        ) : (
+          <div className="empty-bouquet">
+            <span>💐</span>
+            <p>No flowers selected yet.</p>
+            <button onClick={onBack}>GO BACK AND SELECT FLOWERS</button>
+          </div>
+        )}
+      </section>
+
+      <footer className="arrange-footer">
+        
+
+        <div className="arrange-navigation">
+          <button
+            className="arrange-button arrange-button-outline"
+            onClick={onBack}
+          >
+            BACK
+          </button>
+
+          <button
+            className="arrange-button arrange-button-filled"
+            onClick={handleNext}
+            disabled={totalFlowers === 0}
+          >
+            NEXT
+          </button>
+        </div>
+      </footer>
+    </main>
+  );
+}
+
+export default ArrangeBouquet;

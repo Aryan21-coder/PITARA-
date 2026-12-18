@@ -1,0 +1,149 @@
+
+.final-gift-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 15px 16px 25px;
+  background: #fbfaef;
+  color: #111;
+  font-family: "Courier New", monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.final-gift-header h1 {
+  margin: 0 0 30px;
+  color: #57443f;
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: 40px;
+  font-weight: 400;
+}
+
+.final-gift-content {
+  width: 100%;
+  max-width: 390px;
+  text-align: center;
+}
+
+.final-gift-eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.final-gift-content h2 {
+  font-size: 27px;
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.final-gift-description {
+  color: #70645c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.final-gift-preview {
+  border: 1.5px solid #222;
+  padding: 20px 15px;
+  margin: 25px 0;
+}
+
+.final-gift-flowers {
+  min-height: 90px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 35px;
+  overflow-wrap: anywhere;
+}
+
+.final-gift-flowers span {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.final-gift-flower-count {
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin: 15px 0;
+}
+
+.final-gift-letter {
+  border-top: 1px solid #b8afa3;
+  margin-top: 15px;
+  padding: 15px 5px 0;
+  text-align: left;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  font-size: 14px;
+  color: #655850;
+}
+
+.final-gift-qr-section {
+  margin-top: 30px;
+}
+
+.final-gift-qr-section h3 {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.final-gift-qr-section > p {
+  font-size: 12px;
+  color: #70645c;
+  line-height: 1.5;
+}
+
+.final-gift-qr {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #222;
+  margin: 15px 0 5px;
+}
+
+.final-gift-scan-text {
+  font-size: 11px !important;
+  letter-spacing: 2px;
+  color: #111 !important;
+}
+
+.final-gift-copy,
+.final-gift-back {
+  min-height: 48px;
+  padding: 0 22px;
+  background: #050505;
+  color: #fff;
+  border: 2px solid #050505;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.final-gift-copy {
+  margin-top: 12px;
+}
+
+.final-gift-footer {
+  margin-top: 30px;
+}
+
+.final-gift-back {
+  background: transparent;
+  color: #111;
+}
+
+@media (min-width: 600px) {
+  .final-gift-page {
+    max-width: 480px;
+    min-height: 95vh;
+    margin: 20px auto;
+    border: 1px solid #e6e1d5;
+  }
+}

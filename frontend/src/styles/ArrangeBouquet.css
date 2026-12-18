@@ -1,0 +1,266 @@
+
+.arrange-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #fbfaef;
+  color: #111;
+  font-family: "Courier New", monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 20px 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.arrange-header {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.arrange-header h1 {
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: clamp(32px, 8vw, 42px);
+  font-weight: 400;
+  color: #57443f;
+  margin: 0;
+}
+
+.arrange-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 16px;
+}
+
+.arrange-controls h2 {
+  font-size: 19px;
+  font-weight: 500;
+  text-align: center;
+  letter-spacing: 1px;
+  margin: 4px 0 10px;
+}
+
+.arrange-button {
+  min-height: 55px;
+  padding: 0 24px;
+  font-family: "Courier New", monospace;
+  font-size: 16px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.arrange-button-filled {
+  background: #050505;
+  color: #fff;
+  border: 2px solid #050505;
+}
+
+.arrange-button-outline {
+  background: transparent;
+  color: #111;
+  border: 2px solid #222;
+}
+
+.arrange-button:hover {
+  transform: translateY(-2px);
+}
+
+.arrange-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.arrange-controls .arrange-button {
+  width: min(100%, 295px);
+}
+
+.greenery-label {
+  font-size: 11px;
+  margin: -7px 0 0;
+  color: #686050;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.bouquet-stage {
+  width: 100%;
+  max-width: 390px;
+  flex: 1;
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 0;
+  box-sizing: border-box;
+}
+
+.bouquet-art {
+  width: min(100%, 340px);
+  min-height: 330px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s ease;
+}
+
+.bouquet-flowers {
+  width: 85%;
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+}
+
+.bouquet-flower {
+  width: 75px;
+  height: 75px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: -5px -8px;
+  transition: transform 0.35s ease;
+}
+
+.bouquet-flower span {
+  font-size: clamp(42px, 12vw, 65px);
+  filter: drop-shadow(1px 3px 2px rgba(0, 0, 0, 0.12));
+}
+
+.bouquet-greenery {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.greenery-leaf {
+  position: absolute;
+  font-size: 48px;
+  filter: saturate(0.8);
+}
+
+.leaf-0 { left: 5%; top: 45%; transform: rotate(-50deg); }
+.leaf-1 { right: 5%; top: 38%; transform: rotate(50deg); }
+.leaf-2 { left: 10%; top: 18%; transform: rotate(-35deg); }
+.leaf-3 { right: 10%; top: 15%; transform: rotate(35deg); }
+.leaf-4 { left: 18%; bottom: 8%; transform: rotate(-65deg); }
+.leaf-5 { right: 18%; bottom: 8%; transform: rotate(65deg); }
+
+/* Four different flower arrangements */
+.arrangement-0 .flower-position-0,
+.arrangement-0 .flower-position-3 {
+  transform: translateY(-10px);
+}
+
+.arrangement-1 .bouquet-flower:nth-child(odd) {
+  transform: translateY(-25px) rotate(-12deg);
+}
+
+.arrangement-1 .bouquet-flower:nth-child(even) {
+  transform: translateY(18px) rotate(12deg);
+}
+
+.arrangement-2 .bouquet-flower:nth-child(3n) {
+  transform: translateY(-30px) scale(1.1);
+}
+
+.arrangement-2 .bouquet-flower:nth-child(3n + 1) {
+  transform: translateY(20px) rotate(-15deg);
+}
+
+.arrangement-3 .bouquet-flower {
+  transform: rotate(15deg) scale(0.9);
+}
+
+.arrangement-3 .bouquet-flower:nth-child(even) {
+  transform: translateY(-25px) rotate(-15deg) scale(1.1);
+}
+
+.bouquet-count {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #66574e;
+}
+
+.empty-bouquet {
+  text-align: center;
+}
+
+.empty-bouquet span {
+  font-size: 65px;
+}
+
+.empty-bouquet p {
+  font-size: 14px;
+}
+
+.empty-bouquet button {
+  background: transparent;
+  border: 1px solid #222;
+  padding: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.arrange-footer {
+  width: 100%;
+  max-width: 390px;
+  margin-top: auto;
+}
+
+.arrange-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 2px 16px;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.arrange-price strong {
+  font-size: 16px;
+}
+
+.arrange-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.arrange-navigation .arrange-button {
+  width: 105px;
+  min-height: 55px;
+}
+
+@media (min-width: 600px) {
+  .arrange-page {
+    max-width: 480px;
+    min-height: 95vh;
+    margin: 20px auto;
+    border: 1px solid #e6e1d5;
+  }
+
+  .bouquet-stage {
+    min-height: 400px;
+  }
+}

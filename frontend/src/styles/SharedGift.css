@@ -1,0 +1,103 @@
+
+.shared-gift-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 25px 18px;
+  background: #fbfaef;
+  color: #111;
+  font-family: "Courier New", monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.shared-gift-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.shared-gift-header h1 {
+  color: #57443f;
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: 42px;
+  font-weight: 400;
+  margin: 0 0 15px;
+}
+
+.shared-gift-header p {
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.shared-gift-bouquet {
+  width: 100%;
+  max-width: 390px;
+  padding: 25px 10px;
+  box-sizing: border-box;
+  border: 1px solid #c8bfb0;
+  text-align: center;
+}
+
+.shared-gift-flowers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.shared-gift-flower {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.shared-gift-flower span {
+  font-size: 35px;
+  overflow-wrap: anywhere;
+}
+
+.shared-gift-flower small {
+  font-size: 11px;
+  color: #71635b;
+}
+
+.shared-gift-greenery {
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 25px;
+}
+
+.shared-gift-letter {
+  width: 100%;
+  max-width: 390px;
+  margin-top: 30px;
+}
+
+.shared-gift-letter h2 {
+  font-size: 17px;
+  font-weight: 500;
+  text-align: center;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.shared-gift-message {
+  min-height: 150px;
+  border: 2px solid #222;
+  padding: 22px;
+  box-sizing: border-box;
+  white-space: pre-wrap;
+  line-height: 1.7;
+  font-size: 15px;
+  color: #655850;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.shared-gift-footer {
+  margin-top: auto;
+  padding-top: 40px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-align: center;
+}

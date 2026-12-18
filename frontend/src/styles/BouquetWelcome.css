@@ -1,0 +1,297 @@
+
+/* Bouquet Welcome Page */
+
+.bouquet-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #fbf7f0;
+  color: #4a302e;
+  font-family: "Georgia", serif;
+  overflow-x: hidden;
+}
+
+/* Header */
+
+.bouquet-header {
+  height: 85px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.bouquet-back {
+  background: transparent;
+  border: none;
+  color: #745b53;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.bouquet-back span {
+  margin-right: 8px;
+  font-size: 20px;
+}
+
+.bouquet-logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 22px;
+  letter-spacing: 5px;
+  font-weight: bold;
+  color: #70463f;
+}
+
+.logo-flower {
+  color: #bd7c75;
+  font-size: 25px;
+}
+
+.header-space {
+  width: 65px;
+}
+
+/* Main Content */
+
+.bouquet-content {
+  max-width: 760px;
+  margin: 25px auto 0;
+  padding: 20px 24px 55px;
+  text-align: center;
+}
+
+.bouquet-eyebrow {
+  color: #ae8176;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 17px;
+}
+
+.bouquet-title {
+  font-size: clamp(34px, 5vw, 53px);
+  font-weight: 400;
+  letter-spacing: 5px;
+  margin: 0;
+  color: #543735;
+}
+
+.bouquet-title span {
+  color: #b77c78;
+}
+
+.bouquet-subtitle {
+  color: #967c70;
+  font-size: 15px;
+  margin-top: 15px;
+  font-style: italic;
+}
+
+/* Bouquet Artwork */
+
+.bouquet-art-frame {
+  width: 100%;
+  max-width: 390px;
+  height: 320px;
+  margin: 35px auto 32px;
+  background: #f3e9df;
+  border-radius: 180px 180px 22px 22px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bouquet-art {
+  position: relative;
+  width: 260px;
+  height: 260px;
+}
+
+.flower {
+  position: absolute;
+  font-size: 65px;
+  z-index: 2;
+  filter: drop-shadow(0 5px 4px rgba(100, 50, 50, 0.08));
+}
+
+.flower-one {
+  top: 15px;
+  left: 35px;
+}
+
+.flower-two {
+  top: 0;
+  left: 105px;
+}
+
+.flower-three {
+  top: 30px;
+  right: 10px;
+}
+
+.flower-four {
+  top: 85px;
+  left: 10px;
+}
+
+.flower-five {
+  top: 80px;
+  right: 12px;
+}
+
+.bouquet-stems {
+  position: absolute;
+  top: 105px;
+  left: 95px;
+  font-size: 70px;
+  color: #70836a;
+  transform: rotate(-10deg);
+}
+
+.bouquet-wrapping {
+  position: absolute;
+  width: 155px;
+  height: 120px;
+  bottom: 5px;
+  left: 52px;
+  background: #dfbda9;
+  clip-path: polygon(10% 0, 90% 0, 75% 100%, 50% 80%, 25% 100%);
+  transform: rotate(-3deg);
+}
+
+.wrap-fold {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.22);
+  clip-path: polygon(50% 0, 90% 0, 75% 100%, 50% 80%);
+}
+
+.wrap-ribbon {
+  position: absolute;
+  top: 22px;
+  left: 65px;
+  color: #9c575d;
+  font-size: 28px;
+}
+
+.art-decoration {
+  position: absolute;
+  color: #c28b80;
+  font-size: 25px;
+}
+
+.decoration-one {
+  top: 50px;
+  left: 35px;
+}
+
+.decoration-two {
+  right: 40px;
+  top: 125px;
+}
+
+.decoration-three {
+  left: 45px;
+  bottom: 40px;
+}
+
+/* Description */
+
+.bouquet-description h2 {
+  font-size: 27px;
+  font-weight: 400;
+  margin-bottom: 12px;
+  color: #63413d;
+}
+
+.bouquet-description p {
+  max-width: 470px;
+  margin: 0 auto;
+  color: #927a70;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* Button */
+
+.bouquet-start-btn {
+  margin-top: 30px;
+  padding: 17px 34px;
+  min-width: 235px;
+  border: none;
+  border-radius: 50px;
+  background: #a96569;
+  color: #fffaf5;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.bouquet-start-btn span {
+  margin-left: 18px;
+  font-size: 18px;
+}
+
+.bouquet-start-btn:hover {
+  background: #854b50;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(133, 75, 80, 0.18);
+}
+
+/* Footer */
+
+.bouquet-footer-note {
+  margin-top: 30px;
+  color: #ad8b7e;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .bouquet-header {
+    height: 70px;
+    padding: 0 18px;
+  }
+
+  .bouquet-logo {
+    font-size: 17px;
+    letter-spacing: 3px;
+  }
+
+  .bouquet-content {
+    margin-top: 25px;
+    padding: 15px 18px 40px;
+  }
+
+  .bouquet-title {
+    font-size: 32px;
+    letter-spacing: 2px;
+  }
+
+  .bouquet-art-frame {
+    max-width: 310px;
+    height: 275px;
+    margin-top: 30px;
+  }
+
+  .bouquet-description h2 {
+    font-size: 23px;
+  }
+
+  .bouquet-description p {
+    font-size: 13px;
+  }
+}
