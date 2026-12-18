@@ -25,11 +25,11 @@ SECRET_KEY = 'django-insecure-x&msd6n+1cgp46$-3(qn+*wpy60b_ay%5n-ddvt4qbq^9$%vkh
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
-
-ALLOWED_HOSTS = os.environ.get(
-    "ALLOWED_HOSTS",
-    "localhost,127.0.0.1"
-).split(",")
+ALLOWED_HOSTS = [
+    "pitara-zmor.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
 
 
 # Application definition
