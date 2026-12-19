@@ -1,4 +1,3 @@
-
 import React from "react";
 import "../styles/BouquetWelcome.css";
 
@@ -40,26 +39,11 @@ function BouquetWelcome({ onBack, onStart }) {
 
         {/* Bouquet Illustration */}
         <div className="bouquet-art-frame">
-          <div className="bouquet-art">
-
-            <span className="flower flower-one">🌸</span>
-            <span className="flower flower-two">🌷</span>
-            <span className="flower flower-three">🌼</span>
-            <span className="flower flower-four">🌸</span>
-            <span className="flower flower-five">🌷</span>
-
-            <div className="bouquet-stems">✿</div>
-
-            <div className="bouquet-wrapping">
-              <div className="wrap-fold"></div>
-              <div className="wrap-ribbon">♡</div>
-            </div>
-
-          </div>
-
-          <span className="art-decoration decoration-one">✦</span>
-          <span className="art-decoration decoration-two">✧</span>
-          <span className="art-decoration decoration-three">♡</span>
+          <img
+            src="/welcome-bouquet.png"
+            alt="Beautiful illustrated flower bouquet"
+            className="welcome-bouquet-image"
+          />
         </div>
 
         {/* Description */}

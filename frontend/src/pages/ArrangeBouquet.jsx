@@ -3,16 +3,15 @@ import { useState } from "react";
 import "./../styles/ArrangeBouquet.css";
 
 const greeneryStyles = [
-  { name: "Classic Greenery", icon: "🌿" },
-  { name: "Soft Eucalyptus", icon: "🍃" },
-  { name: "Tropical Greenery", icon: "🌴" },
+  { name: "Classic Greenery", image: "/greenery/greenery1.png" },
+  { name: "Soft Eucalyptus", image: "/greenery/greenery2.png" },
+  { name: "Tropical Greenery", image: "/greenery/greenery3.png" },
 ];
 
 function ArrangeBouquet({ flowers = [], onBack, onNext }) {
   const [arrangement, setArrangement] = useState(0);
   const [greenery, setGreenery] = useState(0);
 
-  // Convert selected flower quantities into individual flowers.
   const bouquetFlowers = flowers.flatMap((flower, index) => {
     const quantity = Math.max(0, Number(flower.quantity) || 0);
 
@@ -28,12 +27,6 @@ function ArrangeBouquet({ flowers = [], onBack, onNext }) {
   const estimatedPrice = flowers.reduce((total, flower) => {
     return total + (Number(flower.price) || 0) * (Number(flower.quantity) || 0);
   }, 0);
-
-  const greeneryIcons = {
-    0: ["🌿", "🍃", "🌱"],
-    1: ["🍃", "🌿", "🍃"],
-    2: ["🌴", "🌿", "🌱"],
-  };
 
   const changeArrangement = () => {
     setArrangement((previous) => (previous + 1) % 4);
@@ -85,14 +78,11 @@ function ArrangeBouquet({ flowers = [], onBack, onNext }) {
           <>
             <div className={`bouquet-art arrangement-${arrangement}`}>
               <div className="bouquet-greenery">
-                {Array.from({ length: Math.max(5, totalFlowers + 2) }, (_, i) => (
-                  <span
-                    key={i}
-                    className={`greenery-leaf leaf-${i % 6}`}
-                  >
-                    {greeneryIcons[greenery][i % greeneryIcons[greenery].length]}
-                  </span>
-                ))}
+                <img
+                  src={greeneryStyles[greenery].image}
+                  alt={greeneryStyles[greenery].name}
+                  className="greenery-art"
+                />
               </div>
 
               <div className="bouquet-flowers">
@@ -102,7 +92,11 @@ function ArrangeBouquet({ flowers = [], onBack, onNext }) {
                     key={flower.id}
                     title={flower.displayName}
                   >
-                    <span>{flower.emoji || "🌸"}</span>
+                    <img
+                      src={flower.image}
+                      alt={flower.displayName}
+                      className="bouquet-flower-image"
+                    />
                   </div>
                 ))}
               </div>
@@ -116,14 +110,14 @@ function ArrangeBouquet({ flowers = [], onBack, onNext }) {
           <div className="empty-bouquet">
             <span>💐</span>
             <p>No flowers selected yet.</p>
-            <button onClick={onBack}>GO BACK AND SELECT FLOWERS</button>
+            <button onClick={onBack}>
+              GO BACK AND SELECT FLOWERS
+            </button>
           </div>
         )}
       </section>
 
       <footer className="arrange-footer">
-        
-
         <div className="arrange-navigation">
           <button
             className="arrange-button arrange-button-outline"

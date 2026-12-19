@@ -1,16 +1,19 @@
-
 import React, { useState } from "react";
 import "../styles/ChooseFlowers.css";
 
 const flowers = [
-  { id: 1, name: "Pink Rose", emoji: "🌹", category: "Romantic", color: "#F4D8DC" },
-  { id: 2, name: "Tulip", emoji: "🌷", category: "Elegant", color: "#F8E1E1" },
-  { id: 3, name: "Sunflower", emoji: "🌻", category: "Happy", color: "#F8EDC9" },
-  { id: 4, name: "Daisy", emoji: "🌼", category: "Sweet", color: "#F5EEDB" },
-  { id: 5, name: "Cherry Blossom", emoji: "🌸", category: "Dreamy", color: "#F6E1EA" },
-  { id: 6, name: "Lavender", emoji: "🪻", category: "Calm", color: "#E9E1F1" },
-  { id: 7, name: "White Lily", emoji: "💮", category: "Graceful", color: "#F1EDE6" },
-  { id: 8, name: "Red Rose", emoji: "🌹", category: "Passionate", color: "#F2D9D7" },
+  { id: 1, name: "Lotus", image: "/flowers/lotus.jpg", category: "Peaceful", color: "#F4D8DC" },
+  { id: 2, name: "Lavender", image: "/flowers/lavender.jpg", category: "Calm", color: "#E9E1F1" },
+  { id: 3, name: "Poppy", image: "/flowers/poppy.jpg", category: "Bold", color: "#F8E1E1" },
+  { id: 4, name: "Tulip", image: "/flowers/tulip.jpg", category: "Elegant", color: "#F8E1E1" },
+  { id: 5, name: "Rose", image: "/flowers/rose.jpg", category: "Romantic", color: "#F4D8DC" },
+  { id: 6, name: "Aster", image: "/flowers/aster.jpg", category: "Dreamy", color: "#E9E1F1" },
+  { id: 7, name: "Sunflower", image: "/flowers/sunflower.jpg", category: "Happy", color: "#F8EDC9" },
+  { id: 8, name: "Carnation", image: "/flowers/carnation.jpg", category: "Sweet", color: "#F6E1EA" },
+  { id: 9, name: "Daffodil", image: "/flowers/daffodil.jpg", category: "Cheerful", color: "#F8EDC9" },
+  { id: 10, name: "Orchid", image: "/flowers/orchid.jpg", category: "Graceful", color: "#F1EDE6" },
+  { id: 11, name: "Violet", image: "/flowers/violet.jpg", category: "Gentle", color: "#E9E1F1" },
+  { id: 12, name: "Lily", image: "/flowers/lily.jpg", category: "Pure", color: "#F1EDE6" },
 ];
 
 function ChooseFlowers({ onBack, onContinue }) {
@@ -21,20 +24,34 @@ function ChooseFlowers({ onBack, onContinue }) {
     0
   );
 
-  const totalPrice = flowers.reduce(
-    (total, flower) => total + flower.price * (selected[flower.id] || 0),
-    0
-  );
-
-  const updateQuantity = (id, change) => {
+  const addFlower = (id) => {
     setSelected((previous) => {
-      const nextQuantity = (previous[id] || 0) + change;
+      const currentTotal = Object.values(previous).reduce(
+        (total, quantity) => total + quantity,
+        0
+      );
+
+      if (currentTotal >= 12) return previous;
+
+      return {
+        ...previous,
+        [id]: (previous[id] || 0) + 1,
+      };
+    });
+  };
+
+  const removeFlower = (id) => {
+    setSelected((previous) => {
+      const currentQuantity = previous[id] || 0;
+
+      if (currentQuantity === 0) return previous;
+
       const updated = { ...previous };
 
-      if (nextQuantity <= 0) {
+      if (currentQuantity === 1) {
         delete updated[id];
       } else {
-        updated[id] = nextQuantity;
+        updated[id] = currentQuantity - 1;
       }
 
       return updated;
@@ -49,7 +66,7 @@ function ChooseFlowers({ onBack, onContinue }) {
     }));
 
   return (
-    <main className="choose-page">
+    <main className="choose-page" style={{ paddingBottom: "180px" }}>
 
       {/* Header */}
       <header className="choose-header">
@@ -66,7 +83,9 @@ function ChooseFlowers({ onBack, onContinue }) {
 
       {/* Introduction */}
       <section className="choose-intro">
-        <p className="choose-eyebrow">LET YOUR CREATIVITY BLOOM</p>
+        <p className="choose-eyebrow">
+          LET YOUR CREATIVITY BLOOM
+        </p>
 
         <h1>
           Pick your <span>flowers.</span>
@@ -81,7 +100,6 @@ function ChooseFlowers({ onBack, onContinue }) {
       {/* Selection Summary */}
       <section className="selection-summary">
         <div className="summary-left">
-          <span className="summary-icon">💐</span>
           <div>
             <h3>Your little bouquet</h3>
             <p>
@@ -91,8 +109,8 @@ function ChooseFlowers({ onBack, onContinue }) {
         </div>
 
         <div className="summary-right">
-          <span>Estimated total</span>
-          <strong>₹{totalPrice}</strong>
+          <span>Flower collection</span>
+          <strong>12 varieties</strong>
         </div>
       </section>
 
@@ -101,13 +119,17 @@ function ChooseFlowers({ onBack, onContinue }) {
         <div className="flowers-heading">
           <div>
             <h2>Flower collection</h2>
-            <p>Choose as many as your heart desires.</p>
+            <p>Tap a flower to add it to your bouquet.</p>
           </div>
 
           <span className="flower-count">
-            {totalFlowers} selected
+            {totalFlowers} / 12 selected
           </span>
         </div>
+
+        <p className="flower-selection-hint">
+          Choose at least 6 flowers and up to 12.
+        </p>
 
         <div className="flowers-grid">
           {flowers.map((flower) => {
@@ -115,73 +137,88 @@ function ChooseFlowers({ onBack, onContinue }) {
 
             return (
               <article
-                className={`flower-card ${quantity > 0 ? "flower-selected" : ""}`}
+                className={`flower-card ${
+                  quantity > 0 ? "flower-selected" : ""
+                } ${totalFlowers >= 12 ? "flower-limit-reached" : ""}`}
                 key={flower.id}
+                onClick={() => addFlower(flower.id)}
+                role="button"
+                tabIndex={0}
+                aria-label={`Add one ${flower.name}. Currently ${quantity} selected.`}
+                onKeyDown={(event) => {
+                  if (event.target !== event.currentTarget) return;
+
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    addFlower(flower.id);
+                  }
+                }}
               >
                 <div
                   className="flower-image"
                   style={{ backgroundColor: flower.color }}
                 >
-                  <span>{flower.emoji}</span>
+                  <img
+                    src={flower.image}
+                    alt={flower.name}
+                    className="flower-art"
+                  />
 
                   {quantity > 0 && (
-                    <div className="selected-check">✓</div>
+                    <div className="selected-check">
+                      {quantity}
+                    </div>
                   )}
                 </div>
 
                 <div className="flower-info">
                   <div className="flower-name-row">
                     <h3>{flower.name}</h3>
-                
+
+                    {quantity > 0 && (
+                      <button
+                        type="button"
+                        className="remove-flower-btn"
+                        aria-label={`Remove one ${flower.name}`}
+                        title={`Remove one ${flower.name}`}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          removeFlower(flower.id);
+                        }}
+                      >
+                        −
+                      </button>
+                    )}
                   </div>
 
                   <p>{flower.category}</p>
-
-                  <div className="flower-actions">
-                    {quantity === 0 ? (
-                      <button
-                        className="add-flower-btn"
-                        onClick={() => updateQuantity(flower.id, 1)}
-                      >
-                        + Add flower
-                      </button>
-                    ) : (
-                      <div className="quantity-control">
-                        <button
-                          onClick={() => updateQuantity(flower.id, -1)}
-                          aria-label={`Remove one ${flower.name}`}
-                        >
-                          −
-                        </button>
-
-                        <span>{quantity}</span>
-
-                        <button
-                          onClick={() => updateQuantity(flower.id, 1)}
-                          aria-label={`Add one ${flower.name}`}
-                        >
-                          +
-                        </button>
-                      </div>
-                    )}
-                  </div>
                 </div>
               </article>
             );
           })}
         </div>
+
+        {totalFlowers >= 12 && (
+          <p className="flower-limit-message">
+            Your bouquet is full! You've selected 12 flowers.
+          </p>
+        )}
       </section>
 
       {/* Bottom Action */}
       <footer className="choose-footer">
         <div className="footer-selection">
-          <strong>{totalFlowers} flowers</strong>
-          
+          <strong>{totalFlowers} / 12 flowers</strong>
+          <span>
+            {totalFlowers < 6
+              ? `${6 - totalFlowers} more to go`
+              : "Ready to arrange!"}
+          </span>
         </div>
 
         <button
           className="continue-bouquet-btn"
-          disabled={totalFlowers === 0}
+          disabled={totalFlowers < 6}
           onClick={() => onContinue?.(selectedFlowers)}
         >
           Arrange my bouquet <span>→</span>
