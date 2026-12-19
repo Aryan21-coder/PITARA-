@@ -1,4 +1,8 @@
+
+import { useEffect, useMemo, useRef, useState } from "react";
 import { QRCodeCanvas } from "qrcode.react";
+import api from "../services/api";
+
 import "../styles/ArrangeBouquet.css";
 import "../styles/FinalGift.css";
 
@@ -28,23 +32,67 @@ function FinalGift({ gift, onBack }) {
     }));
   });
 
-  const giftPayload = {
-    flowers,
-    greenery,
-    arrangement,
-    message,
-  };
+  const giftPayload = useMemo(
+    () => ({
+      flowers,
+      greenery,
+      arrangement,
+      message,
+    }),
+    [flowers, greenery, arrangement, message]
+  );
 
-  const encodedGift = encodeURIComponent(JSON.stringify(giftPayload));
+  const [giftUrl, setGiftUrl] = useState("");
+  const [saving, setSaving] = useState(true);
+  const [saveError, setSaveError] = useState("");
 
-  const giftUrl = `${window.location.origin}${window.location.pathname}?gift=${encodedGift}`;
+  const savedPayload = useRef(null);
+
+  useEffect(() => {
+    const payloadString = JSON.stringify(giftPayload);
+
+    if (savedPayload.current === payloadString) return;
+
+    savedPayload.current = payloadString;
+
+    const saveGift = async () => {
+      setSaving(true);
+      setSaveError("");
+      setGiftUrl("");
+
+      try {
+        const response = await api.post("/gifts/", {
+          gift_data: giftPayload,
+        });
+
+        const giftId = response.data.gift_id;
+
+        const shortUrl =
+          `${window.location.origin}${window.location.pathname}?gift=${giftId}`;
+
+        setGiftUrl(shortUrl);
+      } catch (error) {
+        console.error("Unable to save gift:", error);
+        savedPayload.current = null;
+        setSaveError(
+          "Unable to save your gift. Please check your connection and try again."
+        );
+      } finally {
+        setSaving(false);
+      }
+    };
+
+    saveGift();
+  }, [giftPayload]);
 
   const copyLink = async () => {
+    if (!giftUrl) return;
+
     try {
       await navigator.clipboard.writeText(giftUrl);
       alert("Gift link copied!");
     } catch {
-      alert("Unable to copy the link. Please copy it from the address field.");
+      alert("Unable to copy the link.");
     }
   };
 
@@ -115,32 +163,40 @@ function FinalGift({ gift, onBack }) {
           </p>
 
           <div className="final-gift-qr">
-            <QRCodeCanvas
-              value={giftUrl}
-              size={210}
-              level="H"
-              includeMargin
-            />
+            {saving ? (
+              <p>Saving your gift...</p>
+            ) : giftUrl ? (
+              <QRCodeCanvas
+                value={giftUrl}
+                size={210}
+                level="H"
+                includeMargin
+              />
+            ) : (
+              <p>{saveError}</p>
+            )}
           </div>
 
           <p className="final-gift-scan-text">
-            SCAN TO OPEN YOUR GIFT
+            {saving
+              ? "PREPARING YOUR GIFT"
+              : giftUrl
+                ? "SCAN TO OPEN YOUR GIFT"
+                : "GIFT LINK UNAVAILABLE"}
           </p>
 
           <button
             className="final-gift-copy"
             onClick={copyLink}
+            disabled={saving || !giftUrl}
           >
-            COPY GIFT LINK
+            {saving ? "SAVING GIFT..." : "COPY GIFT LINK"}
           </button>
         </div>
       </section>
 
       <footer className="final-gift-footer">
-        <button
-          className="final-gift-back"
-          onClick={onBack}
-        >
+        <button className="final-gift-back" onClick={onBack}>
           BACK
         </button>
       </footer>

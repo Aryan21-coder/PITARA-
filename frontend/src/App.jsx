@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import HomePage from "./pages/App";
 import BouquetWelcome from "./pages/BouquetWelcome";
@@ -8,6 +8,7 @@ import ArrangeBouquet from "./pages/ArrangeBouquet";
 import LoveLetter from "./pages/LoveLetter";
 import FinalGift from "./pages/FinalGift";
 import SharedGift from "./pages/SharedGift";
+import api from "./services/api";
 
 function App() {
   const [currentPage, setCurrentPage] = useState("home");
@@ -16,36 +17,67 @@ function App() {
   const [bouquetDesign, setBouquetDesign] = useState(null);
   const [giftMessage, setGiftMessage] = useState(null);
 
-  // Check whether this page was opened using a gift QR link.
-  const [sharedGift] = useState(() => {
+  // Read the shared gift ID from the URL.
+  const [giftId] = useState(() => {
     const params = new URLSearchParams(window.location.search);
-    const giftData = params.get("gift");
-
-    if (!giftData) return null;
-
-    try {
-      return JSON.parse(giftData);
-    } catch (error) {
-      console.error("Invalid gift link:", error);
-      return null;
-    }
+    return params.get("gift");
   });
 
-  // Show recipient's gift when QR link is opened.
-  if (sharedGift) {
+  const [sharedGift, setSharedGift] = useState(null);
+  const [loadingGift, setLoadingGift] = useState(Boolean(giftId));
+  const [giftError, setGiftError] = useState("");
+
+  // Fetch the saved gift from Django.
+  useEffect(() => {
+    if (!giftId) return;
+
+    const fetchGift = async () => {
+      try {
+        const response = await api.get(`/gifts/${giftId}/`);
+        setSharedGift(response.data.gift_data);
+      } catch (error) {
+        console.error("Unable to load shared gift:", error);
+        setGiftError("This gift could not be found. Please check the link.");
+      } finally {
+        setLoadingGift(false);
+      }
+    };
+
+    fetchGift();
+  }, [giftId]);
+
+  // Recipient view: show only the shared gift.
+  if (giftId) {
+    if (loadingGift) {
+      return (
+        <main className="shared-gift-page">
+          <h2>Preparing your special gift...</h2>
+          <p>Please wait a moment ❤️</p>
+        </main>
+      );
+    }
+
+    if (giftError || !sharedGift) {
+      return (
+        <main className="shared-gift-page">
+          <h2>Oops!</h2>
+          <p>{giftError || "Gift not found."}</p>
+        </main>
+      );
+    }
+
     return <SharedGift gift={sharedGift} />;
   }
 
+  // Sender experience.
   return (
     <>
-      {/* HOME PAGE */}
       {currentPage === "home" && (
         <HomePage
           onOpenBouquet={() => setCurrentPage("bouquet")}
         />
       )}
 
-      {/* BOUQUET WELCOME */}
       {currentPage === "bouquet" && (
         <BouquetWelcome
           onBack={() => setCurrentPage("home")}
@@ -53,7 +85,6 @@ function App() {
         />
       )}
 
-      {/* CHOOSE FLOWERS */}
       {currentPage === "choose-flowers" && (
         <ChooseFlowers
           onBack={() => setCurrentPage("bouquet")}
@@ -64,7 +95,6 @@ function App() {
         />
       )}
 
-      {/* ARRANGE BOUQUET */}
       {currentPage === "arrange-bouquet" && (
         <ArrangeBouquet
           flowers={selectedFlowers}
@@ -76,7 +106,6 @@ function App() {
         />
       )}
 
-      {/* LOVE LETTER */}
       {currentPage === "love-letter" && (
         <LoveLetter
           onBack={() => setCurrentPage("arrange-bouquet")}
@@ -87,7 +116,6 @@ function App() {
         />
       )}
 
-      {/* FINAL GIFT AND QR CODE */}
       {currentPage === "gift-preview" && (
         <FinalGift
           gift={{
