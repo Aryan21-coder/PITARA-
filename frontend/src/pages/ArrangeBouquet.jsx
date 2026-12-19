@@ -3,9 +3,9 @@ import { useState } from "react";
 import "./../styles/ArrangeBouquet.css";
 
 const greeneryStyles = [
-  { name: "Classic Greenery", image: "E:\PITARA- MVP\Pitara\frontend\public\greenery\greenery1.png" },
-  { name: "Soft Eucalyptus", image: "E:\PITARA- MVP\Pitara\frontend\public\greenery\greenery2.png" },
-  { name: "Tropical Greenery", image: "E:\PITARA- MVP\Pitara\frontend\public\greenery\greenery3.png" },
+  { name: "Classic Greenery", image: "/greenery/greenery1.png" },
+  { name: "Soft Eucalyptus", image: "/greenery/greenery2.png" },
+  { name: "Tropical Greenery", image: "/greenery/greenery3.png" },
 ];
 
 function ArrangeBouquet({ flowers = [], onBack, onNext }) {
