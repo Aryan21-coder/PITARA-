@@ -1,5 +1,12 @@
 
+import "../styles/ArrangeBouquet.css";
 import "../styles/SharedGift.css";
+
+const greeneryStyles = [
+  { name: "Classic Greenery", image: "/greenery/greenery1.png" },
+  { name: "Soft Eucalyptus", image: "/greenery/greenery2.png" },
+  { name: "Tropical Greenery", image: "/greenery/greenery3.png" },
+];
 
 function SharedGift({ gift }) {
   if (!gift) {
@@ -7,6 +14,21 @@ function SharedGift({ gift }) {
   }
 
   const flowers = gift.flowers || [];
+  const arrangement = Number(gift.arrangement) || 0;
+
+  const selectedGreenery =
+    greeneryStyles.find((item) => item.name === gift.greenery) ||
+    greeneryStyles[0];
+
+  const bouquetFlowers = flowers.flatMap((flower, index) => {
+    const quantity = Math.max(0, Number(flower.quantity) || 0);
+
+    return Array.from({ length: quantity }, (_, i) => ({
+      ...flower,
+      id: `${index}-${i}`,
+      displayName: flower.name || flower.title || flower.label || "Flower",
+    }));
+  });
 
   return (
     <main className="shared-gift-page">
@@ -16,30 +38,50 @@ function SharedGift({ gift }) {
       </header>
 
       <section className="shared-gift-bouquet">
-        <div className="shared-gift-flowers">
-          {flowers.map((flower, index) => (
-            <div key={index} className="shared-gift-flower">
-              <span>
-                {(flower.emoji || "🌸").repeat(
-                  Math.min(Number(flower.quantity) || 1, 5)
-                )}
-              </span>
-              <small>
-                {flower.name || flower.title || flower.label || "Flower"}
-                {" × "}
-                {flower.quantity || 1}
-              </small>
-            </div>
-          ))}
+
+        <div className="bouquet-stage">
+          {bouquetFlowers.length > 0 ? (
+            <>
+              <div className={`bouquet-art arrangement-${arrangement}`}>
+                <div className="bouquet-greenery">
+                  <img
+                    src={selectedGreenery.image}
+                    alt={selectedGreenery.name}
+                    className="greenery-art"
+                  />
+                </div>
+
+                <div className="bouquet-flowers">
+                  {bouquetFlowers.map((flower, index) => (
+                    <div
+                      className={`bouquet-flower flower-position-${index % 9}`}
+                      key={flower.id}
+                      title={flower.displayName}
+                    >
+                      <img
+                        src={flower.image}
+                        alt={flower.displayName}
+                        className="bouquet-flower-image"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <p className="bouquet-count">
+                YOUR BOUQUET · {bouquetFlowers.length} FLOWERS
+              </p>
+            </>
+          ) : (
+            <p>No flowers in this bouquet.</p>
+          )}
         </div>
 
-        <p className="shared-gift-greenery">
-          {gift.greenery || "Classic Greenery"}
-        </p>
       </section>
 
       <section className="shared-gift-letter">
         <h2>A LETTER FOR YOU</h2>
+
         <div className="shared-gift-message">
           {gift.message || "You are special. Never forget that. ❤️"}
         </div>

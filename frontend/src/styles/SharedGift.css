@@ -13,7 +13,7 @@
 
 .shared-gift-header {
   text-align: center;
-  margin-bottom: 35px;
+  margin-bottom: 25px;
 }
 
 .shared-gift-header h1 {
@@ -31,47 +31,40 @@
 
 .shared-gift-bouquet {
   width: 100%;
-  max-width: 390px;
-  padding: 25px 10px;
+  max-width: 480px;
   box-sizing: border-box;
-  border: 1px solid #c8bfb0;
-  text-align: center;
-}
-
-.shared-gift-flowers {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 20px;
-}
-
-.shared-gift-flower {
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 8px;
 }
 
-.shared-gift-flower span {
-  font-size: 35px;
-  overflow-wrap: anywhere;
+.shared-gift-bouquet .bouquet-stage {
+  width: 100%;
+  max-width: 440px;
+  min-height: 460px;
+  position: relative;
 }
 
-.shared-gift-flower small {
-  font-size: 11px;
-  color: #71635b;
+.shared-gift-bouquet .bouquet-art {
+  width: 100%;
+  max-width: 420px;
+  height: 440px;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
 }
 
-.shared-gift-greenery {
+.shared-gift-bouquet .bouquet-count {
+  text-align: center;
   font-size: 11px;
   letter-spacing: 1px;
-  margin-top: 25px;
+  margin-top: 8px;
 }
 
 .shared-gift-letter {
   width: 100%;
-  max-width: 390px;
-  margin-top: 30px;
+  max-width: 440px;
+  margin-top: 25px;
 }
 
 .shared-gift-letter h2 {
@@ -100,4 +93,22 @@
   font-size: 10px;
   letter-spacing: 2px;
   text-align: center;
+}
+
+@media (max-width: 600px) {
+  .shared-gift-header h1 {
+    font-size: 35px;
+  }
+
+  .shared-gift-bouquet .bouquet-stage {
+    min-height: 340px;
+  }
+
+  .shared-gift-bouquet .bouquet-art {
+    height: 320px;
+  }
+
+  .shared-gift-letter {
+    margin-top: 15px;
+  }
 }

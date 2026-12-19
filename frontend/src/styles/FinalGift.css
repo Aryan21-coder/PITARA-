@@ -21,7 +21,7 @@
 
 .final-gift-content {
   width: 100%;
-  max-width: 390px;
+  max-width: 420px;
   text-align: center;
 }
 
@@ -46,28 +46,29 @@
   border: 1.5px solid #222;
   padding: 20px 15px;
   margin: 25px 0;
+  box-sizing: border-box;
 }
 
-.final-gift-flowers {
-  min-height: 90px;
+.final-gift-bouquet {
+  width: 100%;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  font-size: 35px;
-  overflow-wrap: anywhere;
 }
 
-.final-gift-flowers span {
-  display: inline-block;
-  max-width: 100%;
+.final-gift-bouquet .bouquet-art {
+  width: 100%;
+  max-width: 360px;
+  height: 360px;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
 }
 
-.final-gift-flower-count {
+.final-gift-bouquet .bouquet-flower-count {
   font-size: 11px;
   letter-spacing: 1px;
-  margin: 15px 0;
+  margin: 12px 0 15px;
 }
 
 .final-gift-letter {
@@ -137,6 +138,12 @@
 .final-gift-back {
   background: transparent;
   color: #111;
+}
+
+@media (max-width: 600px) {
+  .final-gift-bouquet .bouquet-art {
+    height: 320px;
+  }
 }
 
 @media (min-width: 600px) {

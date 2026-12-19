@@ -1,17 +1,37 @@
-
 import { QRCodeCanvas } from "qrcode.react";
+import "../styles/ArrangeBouquet.css";
 import "../styles/FinalGift.css";
+
+const greeneryStyles = [
+  { name: "Classic Greenery", image: "/greenery/greenery1.png" },
+  { name: "Soft Eucalyptus", image: "/greenery/greenery2.png" },
+  { name: "Tropical Greenery", image: "/greenery/greenery3.png" },
+];
 
 function FinalGift({ gift, onBack }) {
   const flowers = gift?.flowers || [];
   const message = gift?.message?.message || "";
   const greenery = gift?.bouquet?.greenery || "Classic Greenery";
+  const arrangement = Number(gift?.bouquet?.arrangement) || 0;
 
-  // The URL contains the gift information for the recipient.
+  const selectedGreenery =
+    greeneryStyles.find((item) => item.name === greenery) ||
+    greeneryStyles[0];
+
+  const bouquetFlowers = flowers.flatMap((flower, index) => {
+    const quantity = Math.max(0, Number(flower.quantity) || 0);
+
+    return Array.from({ length: quantity }, (_, i) => ({
+      ...flower,
+      id: `${index}-${i}`,
+      displayName: flower.name || flower.title || flower.label || "Flower",
+    }));
+  });
+
   const giftPayload = {
     flowers,
     greenery,
-    arrangement: gift?.bouquet?.arrangement || 0,
+    arrangement,
     message,
   };
 
@@ -27,11 +47,6 @@ function FinalGift({ gift, onBack }) {
       alert("Unable to copy the link. Please copy it from the address field.");
     }
   };
-
-  const totalFlowers = flowers.reduce(
-    (total, flower) => total + (Number(flower.quantity) || 0),
-    0
-  );
 
   return (
     <main className="final-gift-page">
@@ -49,19 +64,43 @@ function FinalGift({ gift, onBack }) {
         </p>
 
         <div className="final-gift-preview">
-          <div className="final-gift-flowers">
-            {flowers.map((flower, index) => (
-              <span key={`${flower.name || flower.title || "flower"}-${index}`}>
-                {(flower.emoji || "🌸").repeat(
-                  Math.min(Number(flower.quantity) || 1, 5)
-                )}
-              </span>
-            ))}
-          </div>
+          <div className="final-gift-bouquet">
+            {bouquetFlowers.length > 0 ? (
+              <>
+                <div className={`bouquet-art arrangement-${arrangement}`}>
+                  <div className="bouquet-greenery">
+                    <img
+                      src={selectedGreenery.image}
+                      alt={selectedGreenery.name}
+                      className="greenery-art"
+                    />
+                  </div>
 
-          <p className="final-gift-flower-count">
-            {totalFlowers} FLOWERS · {greenery}
-          </p>
+                  <div className="bouquet-flowers">
+                    {bouquetFlowers.map((flower, index) => (
+                      <div
+                        className={`bouquet-flower flower-position-${index % 9}`}
+                        key={flower.id}
+                        title={flower.displayName}
+                      >
+                        <img
+                          src={flower.image}
+                          alt={flower.displayName}
+                          className="bouquet-flower-image"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <p className="final-gift-flower-count">
+                  YOUR BOUQUET · {bouquetFlowers.length} FLOWERS
+                </p>
+              </>
+            ) : (
+              <p>No flowers selected.</p>
+            )}
+          </div>
 
           <div className="final-gift-letter">
             <p>{message || "A special message written just for you."}</p>
