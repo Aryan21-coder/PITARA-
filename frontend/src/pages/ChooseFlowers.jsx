@@ -2,18 +2,18 @@ import React, { useState } from "react";
 import "../styles/ChooseFlowers.css";
 
 const flowers = [
-  { id: 1, name: "Lotus", image: "/flowers/lotus.jpg", category: "Peaceful", color: "#F4D8DC" },
-  { id: 2, name: "Lavender", image: "/flowers/lavender.jpg", category: "Calm", color: "#E9E1F1" },
-  { id: 3, name: "Poppy", image: "/flowers/poppy.jpg", category: "Bold", color: "#F8E1E1" },
-  { id: 4, name: "Tulip", image: "/flowers/tulip.jpg", category: "Elegant", color: "#F8E1E1" },
-  { id: 5, name: "Rose", image: "/flowers/rose.jpg", category: "Romantic", color: "#F4D8DC" },
-  { id: 6, name: "Aster", image: "/flowers/aster.jpg", category: "Dreamy", color: "#E9E1F1" },
-  { id: 7, name: "Sunflower", image: "/flowers/sunflower.jpg", category: "Happy", color: "#F8EDC9" },
-  { id: 8, name: "Carnation", image: "/flowers/carnation.jpg", category: "Sweet", color: "#F6E1EA" },
-  { id: 9, name: "Daffodil", image: "/flowers/daffodil.jpg", category: "Cheerful", color: "#F8EDC9" },
-  { id: 10, name: "Orchid", image: "/flowers/orchid.jpg", category: "Graceful", color: "#F1EDE6" },
-  { id: 11, name: "Violet", image: "/flowers/violet.jpg", category: "Gentle", color: "#E9E1F1" },
-  { id: 12, name: "Lily", image: "/flowers/lily.jpg", category: "Pure", color: "#F1EDE6" },
+  { id: 1, name: "Lotus", image: "E:\PITARA- MVP\Pitara\frontend\public\flowers\lotus.jpg", category: "Peaceful", color: "#F4D8DC" },
+  { id: 2, name: "Lavender", image: "E:\PITARA- MVP\Pitara\frontend\public\flowers\lavender.jpg", category: "Calm", color: "#E9E1F1" },
+  { id: 3, name: "Poppy", image: "E:\PITARA- MVP\Pitara\frontend\public\flowers\poppy.jpg", category: "Bold", color: "#F8E1E1" },
+  { id: 4, name: "Tulip", image: "E:\PITARA- MVP\Pitara\frontend\public\flowers\tulip.jpg", category: "Elegant", color: "#F8E1E1" },
+  { id: 5, name: "Rose", image: "E:\PITARA- MVP\Pitara\frontend\public\flowers\rose.jpg", category: "Romantic", color: "#F4D8DC" },
+  { id: 6, name: "Aster", image: "E:\PITARA- MVP\Pitara\frontend\public\flowers\aster.jpg", category: "Dreamy", color: "#E9E1F1" },
+  { id: 7, name: "Sunflower", image: "E:\PITARA- MVP\Pitara\frontend\public\flowers\sunflower.jpg", category: "Happy", color: "#F8EDC9" },
+  { id: 8, name: "Carnation", image: "E:\PITARA- MVP\Pitara\frontend\public\flowers\carnation.jpg", category: "Sweet", color: "#F6E1EA" },
+  { id: 9, name: "Daffodil", image: "E:\PITARA- MVP\Pitara\frontend\public\flowers\daffodil.jpg", category: "Cheerful", color: "#F8EDC9" },
+  { id: 10, name: "Orchid", image: "E:\PITARA- MVP\Pitara\frontend\public\flowers\orchid.jpg", category: "Graceful", color: "#F1EDE6" },
+  { id: 11, name: "Violet", image: "E:\PITARA- MVP\Pitara\frontend\public\flowers\violet.jpg", category: "Gentle", color: "#E9E1F1" },
+  { id: 12, name: "Lily", image: "E:\PITARA- MVP\Pitara\frontend\public\flowers\lily.jpg", category: "Pure", color: "#F1EDE6" },
 ];
 
 function ChooseFlowers({ onBack, onContinue }) {
