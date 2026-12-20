@@ -1,4 +1,4 @@
-
+import { Analytics } from "@vercel/analytics/react";
 import { useEffect, useState } from "react";
 
 import HomePage from "./pages/App";
@@ -126,6 +126,7 @@ function App() {
           onBack={() => setCurrentPage("love-letter")}
         />
       )}
+    <Analytics />
     </>
   );
 }
