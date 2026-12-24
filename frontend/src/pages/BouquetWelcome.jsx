@@ -39,10 +39,10 @@ function BouquetWelcome({ onBack, onStart }) {
 
         {/* Bouquet Illustration */}
         <div className="bouquet-art-frame">
-          <img
-            src="/welcome-bouquet.png"
-            alt="Beautiful illustrated flower bouquet"
-            className="welcome-bouquet-image"
+         <img
+          src="/BouquetWelcome.jpeg"
+          alt="Beautiful illustrated flower bouquet"
+          className="welcome-bouquet-image"
           />
         </div>
 

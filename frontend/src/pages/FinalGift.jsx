@@ -13,10 +13,17 @@ const greeneryStyles = [
 ];
 
 function FinalGift({ gift, onBack }) {
-  const flowers = gift?.flowers || [];
-  const message = gift?.message?.message || "";
-  const greenery = gift?.bouquet?.greenery || "Classic Greenery";
-  const arrangement = Number(gift?.bouquet?.arrangement) || 0;
+  const flowers = Array.isArray(gift?.flowers) ? gift.flowers : [];
+
+  const message =
+    typeof gift?.message === "string"
+      ? gift.message
+      : gift?.message?.message || "";
+
+  const bouquetData = gift?.bouquet || gift || {};
+
+  const greenery = bouquetData.greenery || "Classic Greenery";
+  const arrangement = Number(bouquetData.arrangement ?? 0);
 
   const selectedGreenery =
     greeneryStyles.find((item) => item.name === greenery) ||
@@ -49,6 +56,8 @@ function FinalGift({ gift, onBack }) {
   const savedPayload = useRef(null);
 
   useEffect(() => {
+    let cancelled = false;
+
     const payloadString = JSON.stringify(giftPayload);
 
     if (savedPayload.current === payloadString) return;
@@ -65,24 +74,39 @@ function FinalGift({ gift, onBack }) {
           gift_data: giftPayload,
         });
 
+        if (cancelled) return;
+
         const giftId = response.data.gift_id;
+
+        if (!giftId) {
+          throw new Error("Gift ID was not returned by the server.");
+        }
 
         const shortUrl =
           `${window.location.origin}${window.location.pathname}?gift=${giftId}`;
 
         setGiftUrl(shortUrl);
       } catch (error) {
+        if (cancelled) return;
+
         console.error("Unable to save gift:", error);
         savedPayload.current = null;
+
         setSaveError(
           "Unable to save your gift. Please check your connection and try again."
         );
       } finally {
-        setSaving(false);
+        if (!cancelled) {
+          setSaving(false);
+        }
       }
     };
 
     saveGift();
+
+    return () => {
+      cancelled = true;
+    };
   }, [giftPayload]);
 
   const copyLink = async () => {

@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from "react";
 import {
   Menu,
@@ -110,12 +110,20 @@ const steps = [
   },
 ];
 
-function App({ onOpenBouquet }) {
+function App({ onOpenBouquet, onOpenTypewriterLoveLetter }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [activeNav, setActiveNav] = useState("home");
 
   const closeMenu = () => setMenuOpen(false);
+
+const openGift = () => {
+  closeMenu();
+
+  if (onOpenBouquet) {
+    onOpenBouquet();
+  }
+};
 
   const scrollToSection = (section, navName) => {
     setActiveNav(navName);
@@ -132,12 +140,13 @@ function App({ onOpenBouquet }) {
     });
   };
 
-  const openGift = () => {
-    closeMenu();
-    if (onOpenBouquet) {
-      onOpenBouquet();
-    }
-  };
+const openTypewriterLoveLetter = () => {
+  closeMenu();
+
+  if (onOpenTypewriterLoveLetter) {
+    onOpenTypewriterLoveLetter();
+  }
+};
 
   const openStore = (url, storeName) => {
     if (!url) {
@@ -277,10 +286,10 @@ function App({ onOpenBouquet }) {
           {/* VISUAL GIFT COLLAGE */}
           <div className="keepsake-board">
 
-            <div className="floating-heart heart-one">♥</div>
-            <div className="floating-heart heart-two">♥</div>
-            <div className="floating-star star-one">✦</div>
-            <div className="floating-star star-two">✧</div>
+            <div className="floating-heart heart-one">â™¥</div>
+            <div className="floating-heart heart-two">â™¥</div>
+            <div className="floating-star star-one">âœ¦</div>
+            <div className="floating-star star-two">âœ§</div>
 
             <article className="gift-note">
               <div className="note-top">
@@ -293,7 +302,7 @@ function App({ onOpenBouquet }) {
                 Our favorite Sundays & unsaid things.
               </p>
 
-              <div className="note-decoration">♡</div>
+              <div className="note-decoration">â™¡</div>
             </article>
 
             <article className="photo-card">
@@ -320,7 +329,7 @@ function App({ onOpenBouquet }) {
                 feel like home.
               </p>
 
-              <span className="signature">Yours, always ♡</span>
+              <span className="signature">Yours, always â™¡</span>
             </article>
 
             <article className={`voice-card ${playing ? "is-playing" : ""}`}>
@@ -339,7 +348,7 @@ function App({ onOpenBouquet }) {
 
                 <div>
                   <strong>Voice Note</strong>
-                  <span>0:42 · "Before you wake up"</span>
+                  <span>0:42 Â· "Before you wake up"</span>
                 </div>
               </div>
 
@@ -364,9 +373,9 @@ function App({ onOpenBouquet }) {
         {/* SMALL PROMISE STRIP */}
         <section className="promise-strip">
           <div><Heart size={17} /> Made for your favourite person</div>
-          <span className="promise-dot">✦</span>
+          <span className="promise-dot">âœ¦</span>
           <div><Sparkles size={17} /> Little surprises, big feelings</div>
-          <span className="promise-dot">✦</span>
+          <span className="promise-dot">âœ¦</span>
           <div><Gift size={17} /> Memories worth keeping</div>
         </section>
 
@@ -384,11 +393,15 @@ function App({ onOpenBouquet }) {
 
           <div className="gift-grid">
             {gifts.map((gift) => (
-              <button
-                className={`gift-category ${gift.tone}`}
-                key={gift.title}
-                onClick={openGift}
-              >
+             <button
+  className={`gift-category ${gift.tone}`}
+  key={gift.title}
+  onClick={
+    gift.title === "Love Letters"
+      ? openTypewriterLoveLetter
+      : openGift
+  }
+>
                 <div className="gift-image">
                   <img src={gift.image} alt={gift.title} />
                   <div className="gift-image-overlay">
@@ -471,7 +484,7 @@ function App({ onOpenBouquet }) {
             <button className="text-link" onClick={openGift}>
               Make Something Meaningful
               <ArrowRight size={16} />
-            </button>-
+            </button>
           </div>
 
         </section>
@@ -479,8 +492,8 @@ function App({ onOpenBouquet }) {
         {/* FINAL CTA */}
         <section className="final-cta section-pad" id="create-surprise">
 
-          <div className="cta-decoration cta-decoration-one">✧</div>
-          <div className="cta-decoration cta-decoration-two">♡</div>
+          <div className="cta-decoration cta-decoration-one">âœ§</div>
+          <div className="cta-decoration cta-decoration-two">â™¡</div>
 
           <div className="cta-icon">
             <Gift size={28} strokeWidth={1.3} />
@@ -528,8 +541,8 @@ function App({ onOpenBouquet }) {
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 Pitara</span>
-          <span>Make little moments last. ♡</span>
+          <span>Â© 2026 Pitara</span>
+          <span>Make little moments last. â™¡</span>
         </div>
       </footer>
 
@@ -581,3 +594,4 @@ function App({ onOpenBouquet }) {
 }
 
 export default App;
+

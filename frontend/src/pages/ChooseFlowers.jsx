@@ -1,6 +1,9 @@
+
 import React, { useState } from "react";
 import "../styles/ChooseFlowers.css";
 
+const MAX_FLOWERS = 8;
+const MIN_FLOWERS = 4;
 
 const flowers = [
   { id: 1, name: "Lotus", image: "/flowers/lotus.jpg", category: "Peaceful", color: "#F4D8DC" },
@@ -17,7 +20,6 @@ const flowers = [
   { id: 12, name: "Lily", image: "/flowers/lily.jpg", category: "Pure", color: "#F1EDE6" },
 ];
 
-
 function ChooseFlowers({ onBack, onContinue }) {
   const [selected, setSelected] = useState({});
 
@@ -33,7 +35,7 @@ function ChooseFlowers({ onBack, onContinue }) {
         0
       );
 
-      if (currentTotal >= 12) return previous;
+      if (currentTotal >= MAX_FLOWERS) return previous;
 
       return {
         ...previous,
@@ -70,7 +72,6 @@ function ChooseFlowers({ onBack, onContinue }) {
   return (
     <main className="choose-page" style={{ paddingBottom: "180px" }}>
 
-      {/* Header */}
       <header className="choose-header">
         <button className="choose-back" onClick={onBack}>
           ← Back
@@ -83,7 +84,6 @@ function ChooseFlowers({ onBack, onContinue }) {
         <div className="choose-step">STEP 02 / 04</div>
       </header>
 
-      {/* Introduction */}
       <section className="choose-intro">
         <p className="choose-eyebrow">
           LET YOUR CREATIVITY BLOOM
@@ -99,7 +99,6 @@ function ChooseFlowers({ onBack, onContinue }) {
         </p>
       </section>
 
-      {/* Selection Summary */}
       <section className="selection-summary">
         <div className="summary-left">
           <div>
@@ -116,7 +115,6 @@ function ChooseFlowers({ onBack, onContinue }) {
         </div>
       </section>
 
-      {/* Flowers */}
       <section className="flowers-section">
         <div className="flowers-heading">
           <div>
@@ -125,28 +123,30 @@ function ChooseFlowers({ onBack, onContinue }) {
           </div>
 
           <span className="flower-count">
-            {totalFlowers} / 12 selected
+            {totalFlowers} / {MAX_FLOWERS} selected
           </span>
         </div>
 
         <p className="flower-selection-hint">
-          Choose at least 6 flowers and up to 12.
+          Choose at least {MIN_FLOWERS} flowers and up to {MAX_FLOWERS}.
         </p>
 
         <div className="flowers-grid">
           {flowers.map((flower) => {
             const quantity = selected[flower.id] || 0;
+            const limitReached = totalFlowers >= MAX_FLOWERS;
 
             return (
               <article
                 className={`flower-card ${
                   quantity > 0 ? "flower-selected" : ""
-                } ${totalFlowers >= 12 ? "flower-limit-reached" : ""}`}
+                } ${limitReached ? "flower-limit-reached" : ""}`}
                 key={flower.id}
                 onClick={() => addFlower(flower.id)}
                 role="button"
                 tabIndex={0}
                 aria-label={`Add one ${flower.name}. Currently ${quantity} selected.`}
+                aria-disabled={limitReached}
                 onKeyDown={(event) => {
                   if (event.target !== event.currentTarget) return;
 
@@ -200,27 +200,26 @@ function ChooseFlowers({ onBack, onContinue }) {
           })}
         </div>
 
-        {totalFlowers >= 12 && (
+        {totalFlowers >= MAX_FLOWERS && (
           <p className="flower-limit-message">
-            Your bouquet is full! You've selected 12 flowers.
+            Your bouquet is full! You've selected 8 flowers.
           </p>
         )}
       </section>
 
-      {/* Bottom Action */}
       <footer className="choose-footer">
         <div className="footer-selection">
-          <strong>{totalFlowers} / 12 flowers</strong>
+          <strong>{totalFlowers} / {MAX_FLOWERS} flowers</strong>
           <span>
-            {totalFlowers < 6
-              ? `${6 - totalFlowers} more to go`
+            {totalFlowers < MIN_FLOWERS
+              ? `${MIN_FLOWERS - totalFlowers} more to go`
               : "Ready to arrange!"}
           </span>
         </div>
 
         <button
           className="continue-bouquet-btn"
-          disabled={totalFlowers < 6}
+          disabled={totalFlowers < MIN_FLOWERS}
           onClick={() => onContinue?.(selectedFlowers)}
         >
           Arrange my bouquet <span>→</span>

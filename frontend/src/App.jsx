@@ -1,3 +1,4 @@
+
 import { Analytics } from "@vercel/analytics/react";
 import { useEffect, useState } from "react";
 
@@ -6,6 +7,7 @@ import BouquetWelcome from "./pages/BouquetWelcome";
 import ChooseFlowers from "./pages/ChooseFlowers";
 import ArrangeBouquet from "./pages/ArrangeBouquet";
 import LoveLetter from "./pages/LoveLetter";
+import TypewriterLoveLetter from "./pages/TypewriterLoveLetter";
 import FinalGift from "./pages/FinalGift";
 import SharedGift from "./pages/SharedGift";
 import api from "./services/api";
@@ -13,11 +15,15 @@ import api from "./services/api";
 function App() {
   const [currentPage, setCurrentPage] = useState("home");
 
+  // Existing bouquet states
   const [selectedFlowers, setSelectedFlowers] = useState([]);
   const [bouquetDesign, setBouquetDesign] = useState(null);
   const [giftMessage, setGiftMessage] = useState(null);
 
-  // Read the shared gift ID from the URL.
+  // New Typewriter Love Letter state
+  const [typewriterLetter, setTypewriterLetter] = useState(null);
+
+  // Read shared gift ID from URL
   const [giftId] = useState(() => {
     const params = new URLSearchParams(window.location.search);
     return params.get("gift");
@@ -27,7 +33,64 @@ function App() {
   const [loadingGift, setLoadingGift] = useState(Boolean(giftId));
   const [giftError, setGiftError] = useState("");
 
-  // Fetch the saved gift from Django.
+  // Browser and Android back button
+  useEffect(() => {
+    const existingState = window.history.state || {};
+
+    window.history.replaceState(
+      {
+        ...existingState,
+        pitara: true,
+        page: "home",
+      },
+      "",
+      window.location.href
+    );
+
+    const handlePopState = (event) => {
+      if (event.state?.pitara && event.state?.page) {
+        setCurrentPage(event.state.page);
+      } else {
+        setCurrentPage("home");
+      }
+    };
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, []);
+
+  // Navigate between pages
+  const navigateTo = (page) => {
+    if (page === currentPage) return;
+
+    window.history.pushState(
+      {
+        pitara: true,
+        page,
+      },
+      "",
+      window.location.href
+    );
+
+    setCurrentPage(page);
+  };
+
+  // Back button navigation
+  const goBack = (fallbackPage) => {
+    if (
+      window.history.state?.pitara &&
+      window.history.state?.page !== "home"
+    ) {
+      window.history.back();
+    } else {
+      navigateTo(fallbackPage);
+    }
+  };
+
+  // Fetch shared gift
   useEffect(() => {
     if (!giftId) return;
 
@@ -46,51 +109,66 @@ function App() {
     fetchGift();
   }, [giftId]);
 
-  // Recipient view: show only the shared gift.
+  // Recipient view
   if (giftId) {
     if (loadingGift) {
       return (
-        <main className="shared-gift-page">
-          <h2>Preparing your special gift...</h2>
-          <p>Please wait a moment ❤️</p>
-        </main>
+        <>
+          <main className="shared-gift-page">
+            <h2>Preparing your special gift...</h2>
+            <p>Please wait a moment ❤️</p>
+          </main>
+          <Analytics />
+        </>
       );
     }
 
     if (giftError || !sharedGift) {
       return (
-        <main className="shared-gift-page">
-          <h2>Oops!</h2>
-          <p>{giftError || "Gift not found."}</p>
-        </main>
+        <>
+          <main className="shared-gift-page">
+            <h2>Oops!</h2>
+            <p>{giftError || "Gift not found."}</p>
+          </main>
+          <Analytics />
+        </>
       );
     }
 
-    return <SharedGift gift={sharedGift} />;
+    return (
+      <>
+        <SharedGift gift={sharedGift} />
+        <Analytics />
+      </>
+    );
   }
 
-  // Sender experience.
+  // Sender experience
   return (
     <>
       {currentPage === "home" && (
         <HomePage
-          onOpenBouquet={() => setCurrentPage("bouquet")}
+          onOpenBouquet={() => navigateTo("bouquet")}
+          onOpenTypewriterLoveLetter={() =>
+            navigateTo("typewriter-love-letter")
+          }
         />
       )}
 
+      {/* Existing bouquet experience */}
       {currentPage === "bouquet" && (
         <BouquetWelcome
-          onBack={() => setCurrentPage("home")}
-          onStart={() => setCurrentPage("choose-flowers")}
+          onBack={() => goBack("home")}
+          onStart={() => navigateTo("choose-flowers")}
         />
       )}
 
       {currentPage === "choose-flowers" && (
         <ChooseFlowers
-          onBack={() => setCurrentPage("bouquet")}
+          onBack={() => goBack("bouquet")}
           onContinue={(flowers) => {
             setSelectedFlowers(flowers);
-            setCurrentPage("arrange-bouquet");
+            navigateTo("arrange-bouquet");
           }}
         />
       )}
@@ -98,20 +176,20 @@ function App() {
       {currentPage === "arrange-bouquet" && (
         <ArrangeBouquet
           flowers={selectedFlowers}
-          onBack={() => setCurrentPage("choose-flowers")}
+          onBack={() => goBack("choose-flowers")}
           onNext={(design) => {
             setBouquetDesign(design);
-            setCurrentPage("love-letter");
+            navigateTo("love-letter");
           }}
         />
       )}
 
       {currentPage === "love-letter" && (
         <LoveLetter
-          onBack={() => setCurrentPage("arrange-bouquet")}
+          onBack={() => goBack("arrange-bouquet")}
           onNext={(message) => {
             setGiftMessage(message);
-            setCurrentPage("gift-preview");
+            navigateTo("gift-preview");
           }}
         />
       )}
@@ -123,10 +201,22 @@ function App() {
             bouquet: bouquetDesign,
             message: giftMessage,
           }}
-          onBack={() => setCurrentPage("love-letter")}
+          onBack={() => goBack("love-letter")}
         />
       )}
-    <Analytics />
+
+      {/* New independent Typewriter Love Letter experience */}
+      {currentPage === "typewriter-love-letter" && (
+        <TypewriterLoveLetter
+          onBack={() => goBack("home")}
+          onNext={(letterData) => {
+            setTypewriterLetter(letterData);
+            console.log("Typewriter letter created:", letterData);
+          }}
+        />
+      )}
+
+      <Analytics />
     </>
   );
 }

@@ -1,0 +1,790 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&family=Caveat:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* ================================
+   MAIN PAGE
+================================ */
+
+.typewriter-page {
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 25px 6%;
+  background: #f8f3e9;
+  color: #392a25;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+.typewriter-page * {
+  box-sizing: border-box;
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.typewriter-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  border-bottom: 1px solid #ded1bf;
+  padding-bottom: 20px;
+}
+
+.typewriter-back {
+  background: transparent;
+  border: none;
+  color: #6b554a;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.3s ease;
+}
+
+.typewriter-back:hover {
+  color: #873d4b;
+}
+
+.typewriter-brand {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.typewriter-brand h2 {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  letter-spacing: 5px;
+  color: #873d4b;
+}
+
+.typewriter-brand span {
+  display: block;
+  margin-top: 3px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #927d6e;
+}
+
+/* ================================
+   HERO
+================================ */
+
+.typewriter-hero {
+  text-align: center;
+  max-width: 700px;
+  margin: 65px auto 55px;
+}
+
+.typewriter-eyebrow {
+  font-family: 'DM Mono', monospace;
+  color: #873d4b;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.typewriter-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 55px);
+  font-weight: 400;
+  margin: 17px 0;
+  color: #392a25;
+}
+
+.typewriter-hero p {
+  color: #887568;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ================================
+   MAIN TWO COLUMN LAYOUT
+================================ */
+
+.typewriter-layout {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 55px;
+  align-items: start;
+}
+
+/* ================================
+   LETTER EDITOR
+================================ */
+
+.letter-editor {
+  width: 100%;
+}
+
+.editor-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.editor-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: #a17f6d;
+}
+
+.editor-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 500;
+  margin: 10px 0;
+}
+
+.editor-heading p {
+  color: #958275;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.editor-icon {
+  font-size: 30px;
+  color: #873d4b;
+}
+
+/* ================================
+   FORM
+================================ */
+
+.letter-form {
+  background: #fdfaf4;
+  border: 1px solid #e5d8c8;
+  padding: 30px;
+  box-shadow: 0 8px 25px rgba(77, 51, 36, 0.04);
+}
+
+.letter-form label {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  color: #634c40;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  margin-top: 22px;
+}
+
+.letter-form label:first-child {
+  margin-top: 0;
+}
+
+.letter-form input,
+.letter-form textarea {
+  width: 100%;
+  border: 1px solid #e2d5c5;
+  outline: none;
+  background: #faf6ed;
+  padding: 14px 15px;
+  color: #392a25;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.letter-form input:focus,
+.letter-form textarea:focus {
+  border-color: #873d4b;
+  box-shadow: 0 0 0 3px rgba(135, 61, 75, 0.08);
+}
+
+.letter-form input::placeholder,
+.letter-form textarea::placeholder {
+  color: #b5a69a;
+}
+
+.letter-form textarea {
+  min-height: 250px;
+  resize: vertical;
+  line-height: 2;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  background-color: #fcf8ef;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 30px,
+    rgba(174, 149, 123, 0.17) 31px
+  );
+}
+
+.letter-helper {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  color: #9c8b7c;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* ================================
+   SIGNATURE
+================================ */
+
+.signature-preview {
+  position: relative;
+  margin-top: 15px;
+  padding: 17px 20px;
+  background: #f5eee2;
+  border: 1px dashed #d6c4ae;
+}
+
+.signature-preview > span:first-child {
+  font-size: 10px;
+  color: #9b8574;
+}
+
+.signature-preview p {
+  margin: 10px 0 0;
+  font-family: 'Caveat', cursive;
+  font-size: 29px;
+  color: #873d4b;
+}
+
+.signature-heart {
+  position: absolute;
+  right: 20px;
+  bottom: 17px;
+  color: #873d4b;
+  font-size: 18px;
+}
+
+/* ================================
+   SETTINGS
+================================ */
+
+.letter-settings {
+  background: #f2e9dc;
+  border: 1px solid #e1d2c0;
+  margin-top: 25px;
+  padding: 25px;
+}
+
+.settings-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.settings-heading > span {
+  color: #873d4b;
+  font-size: 23px;
+}
+
+.settings-heading h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 20px;
+  margin: 0 0 5px;
+}
+
+.settings-heading p {
+  font-size: 11px;
+  color: #927d6e;
+  margin: 0;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-top: 1px solid #dfd0bd;
+}
+
+.setting-row > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #604b40;
+}
+
+.setting-icon {
+  font-size: 19px;
+  color: #873d4b;
+}
+
+/* Toggle switch */
+
+.toggle-switch {
+  width: 43px;
+  height: 23px;
+  padding: 3px;
+  border: none;
+  border-radius: 20px;
+  background: #c8b9a9;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.toggle-switch span {
+  display: block;
+  height: 17px;
+  width: 17px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.3s ease;
+}
+
+.toggle-switch.active {
+  background: #873d4b;
+}
+
+.toggle-switch.active span {
+  transform: translateX(20px);
+}
+
+.included-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding-top: 17px;
+  border-top: 1px solid #dfd0bd;
+  margin-top: 5px;
+}
+
+.included-row > span {
+  color: #873d4b;
+  font-size: 17px;
+}
+
+.included-row strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: #604b40;
+}
+
+.included-row small {
+  display: block;
+  font-size: 10px;
+  color: #9a8575;
+  margin-top: 4px;
+}
+
+/* ================================
+   TYPEWRITER PREVIEW
+================================ */
+
+.typewriter-preview {
+  width: 100%;
+  background: #f3ebdf;
+  border: 1px solid #e0d2c0;
+  padding: 25px;
+  position: sticky;
+  top: 25px;
+}
+
+.preview-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.preview-dot {
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+  background: #8b9c72;
+  box-shadow: 0 0 0 4px rgba(139, 156, 114, 0.12);
+}
+
+.preview-heading h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.preview-heading p {
+  font-size: 10px;
+  color: #998577;
+  margin: 5px 0 0;
+}
+
+/* ================================
+   TYPEWRITER PAPER
+================================ */
+
+.typewriter-machine {
+  width: 100%;
+  padding: 12px 15px 0;
+  background: linear-gradient(145deg, #776052, #44332b);
+  border-radius: 5px 5px 0 0;
+  box-shadow: 0 15px 25px rgba(49, 33, 23, 0.2);
+}
+
+.machine-paper {
+  width: 90%;
+  min-height: 340px;
+  margin: 0 auto;
+  padding: 25px 23px;
+  background: #fffaf0;
+  color: #49372e;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.13);
+  position: relative;
+  overflow-wrap: anywhere;
+}
+
+.paper-brand {
+  text-align: center;
+  color: #873d4b;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  letter-spacing: 4px;
+  margin-bottom: 27px;
+}
+
+.paper-recipient {
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.machine-paper h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #873d4b;
+  margin: 0 0 15px;
+}
+
+.paper-message {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  min-height: 95px;
+  color: #604b40;
+}
+
+.typing-cursor {
+  color: #873d4b;
+  animation: cursorBlink 0.8s infinite;
+  font-weight: bold;
+}
+
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.paper-signature {
+  margin-top: 22px;
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  color: #873d4b;
+}
+
+.paper-signature span {
+  margin-left: 7px;
+  font-size: 16px;
+}
+
+/* ================================
+   MACHINE BODY
+================================ */
+
+.machine-body {
+  width: 100%;
+  background: linear-gradient(
+    145deg,
+    #3e2b25,
+    #65483a 50%,
+    #30211d
+  );
+  border-radius: 4px 4px 0 0;
+  padding: 13px 12px 15px;
+  border-top: 5px solid #94745a;
+}
+
+.machine-slot {
+  width: 75%;
+  height: 8px;
+  margin: 0 auto 15px;
+  background: #241914;
+  border-radius: 10px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.machine-brand {
+  text-align: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: #d6b994;
+  margin-bottom: 15px;
+}
+
+.machine-keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  max-width: 330px;
+  margin: 0 auto;
+}
+
+.machine-keys span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 25px;
+  height: 25px;
+  background: radial-gradient(circle at 35% 30%, #f1e3c9, #9e8870);
+  border-radius: 50%;
+  color: #3c2b24;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  box-shadow: 0 3px 0 #211713;
+}
+
+.machine-base {
+  width: 100%;
+  height: 12px;
+  background: #261a16;
+  margin-top: 17px;
+  border-radius: 3px;
+}
+
+/* ================================
+   PREVIEW BUTTON
+================================ */
+
+.preview-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 23px;
+  background: #873d4b;
+  border: 1px solid #873d4b;
+  color: #fffaf2;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.preview-button:hover {
+  background: #6d303c;
+  transform: translateY(-2px);
+}
+
+/* ================================
+   PRIVATE NOTE
+================================ */
+
+.private-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 20px;
+  color: #907b6c;
+}
+
+.private-note span {
+  color: #873d4b;
+  font-size: 16px;
+}
+
+.private-note p {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* ================================
+   FOOTER BUTTONS
+================================ */
+
+.typewriter-footer {
+  max-width: 1250px;
+  width: 100%;
+  margin: 40px auto 20px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+  border-top: 1px solid #ded1bf;
+  padding-top: 25px;
+}
+
+.save-letter-button,
+.continue-letter-button {
+  min-height: 49px;
+  padding: 0 25px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.save-letter-button {
+  background: transparent;
+  color: #634c40;
+  border: 1px solid #cdbba7;
+}
+
+.save-letter-button:hover {
+  background: #eee4d5;
+}
+
+.continue-letter-button {
+  background: #873d4b;
+  color: #fffaf2;
+  border: 1px solid #873d4b;
+}
+
+.continue-letter-button:hover {
+  background: #6d303c;
+  transform: translateY(-2px);
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 950px) {
+  .typewriter-page {
+    padding: 25px 4%;
+  }
+
+  .typewriter-layout {
+    grid-template-columns: 1fr;
+    max-width: 700px;
+    gap: 35px;
+  }
+
+  .typewriter-preview {
+    position: relative;
+    top: auto;
+  }
+
+  .typewriter-hero {
+    margin: 45px auto;
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+  .typewriter-page {
+    padding: 18px 16px;
+  }
+
+  .typewriter-brand h2 {
+    font-size: 19px;
+  }
+
+  .typewriter-brand span {
+    font-size: 7px;
+  }
+
+  .typewriter-back {
+    font-size: 11px;
+  }
+
+  .typewriter-hero {
+    margin: 42px auto 35px;
+  }
+
+  .typewriter-hero h1 {
+    font-size: 34px;
+    line-height: 1.2;
+  }
+
+  .typewriter-hero p {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+
+  .editor-heading h2 {
+    font-size: 24px;
+  }
+
+  .letter-form {
+    padding: 20px 16px;
+  }
+
+  .letter-form textarea {
+    min-height: 220px;
+  }
+
+  .letter-helper {
+    flex-direction: column;
+  }
+
+  .letter-settings {
+    padding: 20px 16px;
+  }
+
+  .typewriter-preview {
+    padding: 17px 12px;
+  }
+
+  .machine-paper {
+    min-height: 300px;
+    padding: 22px 17px;
+  }
+
+  .machine-keys {
+    gap: 4px;
+  }
+
+  .machine-keys span {
+    width: 22px;
+    height: 22px;
+    font-size: 8px;
+  }
+
+  .typewriter-footer {
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+
+  .save-letter-button,
+  .continue-letter-button {
+    width: 100%;
+  }
+}
+
+/* ================================
+   REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-cursor {
+    animation: none;
+  }
+
+  .preview-button,
+  .continue-letter-button,
+  .save-letter-button,
+  .toggle-switch,
+  .toggle-switch span {
+    transition: none;
+  }
+}
