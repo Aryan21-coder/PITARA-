@@ -110,7 +110,7 @@ const steps = [
   },
 ];
 
-function App({ onOpenBouquet, onOpenTypewriterLoveLetter }) {
+function App({ onOpenBouquet, onOpenTypewriterLoveLetter, onOpenLogin }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [activeNav, setActiveNav] = useState("home");
@@ -156,10 +156,10 @@ const openTypewriterLoveLetter = () => {
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
-  const openLogin = () => {
-    closeMenu();
-    window.location.href = "/login";
-  };
+const openLogin = () => {
+  closeMenu();
+  onOpenLogin?.();
+};
 
   return (
     <div className="site-shell" id="top">

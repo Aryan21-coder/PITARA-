@@ -1,0 +1,154 @@
+
+.user-dashboard {
+  min-height: 100vh;
+  padding: 28px 5%;
+  background: #fffaf4;
+  color: #49363c;
+  font-family: inherit;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 55px;
+}
+
+.dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-heart {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f5dfe4;
+  color: #865363;
+  font-size: 25px;
+}
+
+.dashboard-brand h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  letter-spacing: 3px;
+}
+
+.dashboard-brand p {
+  margin: 3px 0 0;
+  color: #8a777b;
+  font-size: 13px;
+}
+
+.dashboard-logout {
+  border: 1px solid #ddc9cf;
+  background: #f4eaf5;
+  color: #684653;
+  border-radius: 25px;
+  padding: 12px 22px;
+  cursor: pointer;
+}
+
+.dashboard-welcome {
+  padding: 35px;
+  border-radius: 22px;
+  background: #f3ebf5;
+  border: 1px solid #e3d5e5;
+}
+
+.dashboard-eyebrow {
+  color: #986a79;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.dashboard-welcome h1,
+.dashboard-memory h2 {
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.dashboard-welcome h1 {
+  font-size: clamp(28px, 4vw, 44px);
+  margin: 15px 0;
+}
+
+.dashboard-welcome p {
+  color: #75666c;
+}
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 28px 0;
+}
+
+.dashboard-stat {
+  padding: 25px;
+  text-align: center;
+  border: 1px solid #ead9dd;
+  background: white;
+  border-radius: 18px;
+}
+
+.dashboard-stat span {
+  font-size: 25px;
+}
+
+.dashboard-stat h3 {
+  margin: 10px 0 4px;
+  font-size: 28px;
+}
+
+.dashboard-stat p {
+  color: #88777c;
+  margin: 0;
+}
+
+.dashboard-memory {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 30px;
+  border: 1px solid #e6d5d9;
+  background: #fff;
+  border-radius: 20px;
+}
+
+.dashboard-memory p:not(.dashboard-eyebrow) {
+  max-width: 550px;
+  color: #807178;
+  line-height: 1.7;
+}
+
+.dashboard-memory button {
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 10px;
+  background: #855260;
+  color: white;
+  padding: 15px 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 650px) {
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-memory {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-header {
+    margin-bottom: 30px;
+  }
+}
