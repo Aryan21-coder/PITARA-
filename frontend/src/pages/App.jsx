@@ -521,6 +521,7 @@ const openLogin = () => {
       <footer className="site-footer">
         <div className="footer-main">
 
+          {/* BRAND */}
           <div className="footer-brand">
             <button
               className="brand"
@@ -528,21 +529,72 @@ const openLogin = () => {
             >
               pitara<span>.</span>
             </button>
+
             <p>A little world of thoughtful surprises.</p>
           </div>
 
-          <nav aria-label="Footer navigation">
-            <button onClick={() => scrollToSection("top", "home")}>Home</button>
-            <button onClick={() => scrollToSection("how-it-works", "how")}>How It Works</button>
-            <button onClick={() => scrollToSection("explore-gifts", "explore")}>Explore Gifts</button>
-            <button onClick={() => scrollToSection("our-story", "story")}>About Us</button>
-          </nav>
+          {/* FOOTER NAVIGATION */}
+          <nav className="footer-navigation" aria-label="Footer navigation">
 
+            <div className="footer-link-group">
+              <h3>Explore</h3>
+
+              <button
+                type="button"
+                onClick={() => scrollToSection("top", "home")}
+              >
+                Home
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollToSection("how-it-works", "how")}
+              >
+                How It Works
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollToSection("explore-gifts", "explore")}
+              >
+                Explore Gifts
+              </button>
+
+              <a href="/about.html">About Us</a>
+            </div>
+
+            <div className="footer-link-group">
+              <h3>Support</h3>
+
+              <a href="/contact.html">Contact Us</a>
+
+              <button
+                type="button"
+                onClick={openLogin}
+              >
+                My Account
+              </button>
+            </div>
+
+            <div className="footer-link-group">
+              <h3>Legal</h3>
+
+              <a href="/privacy-policy.html">
+                Privacy Policy
+              </a>
+
+              <a href="/terms-and-conditions.html">
+                Terms & Conditions
+              </a>
+            </div>
+
+          </nav>
         </div>
 
+        {/* FOOTER BOTTOM */}
         <div className="footer-bottom">
-          <span>Â© 2026 Pitara</span>
-          <span>Make little moments last. â™¡</span>
+          <span>© 2026 PITARA. All rights reserved.</span>
+          <span>Little things, deeply felt. ♡</span>
         </div>
       </footer>
 

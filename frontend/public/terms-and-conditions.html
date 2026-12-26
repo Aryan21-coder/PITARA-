@@ -1,0 +1,582 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PITARA — Terms &amp; Conditions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FFF9F2',
+        'blush-pink': '#F4D8DC',
+        'dusty-rose': '#D99BAA',
+        'lavender': '#E9E1F1',
+        'dark-brown': '#463B3A',
+        'primary': '#834F5D',
+        'on-primary': '#FFF9F2',
+        'primary-hover': '#683846',
+        'surface': '#FFF9F2',
+        'surface-card': '#FFFFFF',
+        'surface-blush': '#F4D8DC',
+        'surface-lavender': '#E9E1F1',
+        'on-surface': '#463B3A',
+        'on-surface-muted': '#685B5A',
+        'outline': '#D5C2C5',
+        'outline-strong': '#B9A7AA',
+        'danger': '#BA1A1A',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['42px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['19px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .scrapbook-shadow { box-shadow: 0 10px 28px -10px rgba(70, 59, 58, 0.09), 0 2px 6px -1px rgba(70, 59, 58, 0.04); }
+    @keyframes fade-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-enter { animation: fade-rise 360ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .animate-enter { animation: none; } }
+  </style>
+</head>
+<body id="top" class="bg-surface text-on-surface font-body antialiased selection:bg-surface-blush selection:text-on-surface">
+  <div class="min-h-[1024px] flex flex-col pb-28" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 2. Navigation Bar -->
+    <header class="border-b border-outline bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-headline-md text-on-surface tracking-wide" data-design-text-token="headline-md">PITARA</span>
+          <span class="h-3.5 w-px bg-outline hidden sm:inline-block" aria-hidden="true"></span>
+          <span class="font-body text-body-sm italic text-on-surface-muted hidden sm:inline" data-design-text-token="body-sm">Little things, deeply felt.</span>
+        </div>
+
+        <nav aria-label="Top navigation" class="flex flex-wrap items-center gap-gutter-md sm:gap-gutter-lg">
+          <a href="#home" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors" data-design-text-token="body-sm">Home</a>
+          <a href="#create-gift" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors" data-design-text-token="body-sm">Create a Gift</a>
+          <a href="#about-pitara" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors hidden sm:inline" data-design-text-token="body-sm">About PITARA</a>
+          <a href="#contact-us" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors" data-design-text-token="body-sm">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-xl py-gutter-lg lg:py-gutter-xl flex flex-col gap-gutter-xl animate-enter">
+
+      <!-- 3. Hero Section -->
+      <section class="rounded-xl border border-outline bg-surface-card p-gutter-lg sm:p-gutter-xl lg:p-12 scrapbook-shadow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div class="lg:col-span-9 flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase tracking-wider text-primary px-gutter-md py-1 rounded-full bg-surface-blush/70 border border-outline" data-design-text-token="label-sm">
+                LEGAL INFORMATION
+              </span>
+              <span class="font-label text-label-sm text-on-surface px-gutter-md py-1 rounded-full bg-surface-lavender/80 border border-outline" data-design-text-token="label-sm">
+                Draft Document • Subject to Legal Review
+              </span>
+            </div>
+
+            <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Terms &amp; Conditions
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-lg">
+              Clear expectations help us create a thoughtful and meaningful experience for everyone. Please read these terms before using PITARA.
+            </p>
+
+            <div class="pt-gutter-xs flex flex-wrap items-center gap-gutter-md">
+              <div class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded bg-surface border border-outline">
+                <span class="material-symbols-outlined text-base text-primary" aria-hidden="true">update</span>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Last Updated: [Insert Date]</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtle Decorative Floral & Document Illustration -->
+          <div class="lg:col-span-3 flex justify-start lg:justify-end">
+            <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-xl bg-surface-blush/45 border border-outline flex items-center justify-center">
+              <svg class="w-24 h-24 text-primary" viewBox="0 0 96 96" fill="none" aria-label="Decorative floral document illustration">
+                <rect x="24" y="16" width="48" height="64" rx="6" fill="#FFF9F2" stroke="#834F5D" stroke-width="2"></rect>
+                <line x1="34" y1="32" x2="62" y2="32" stroke="#D5C2C5" stroke-width="2" stroke-linecap="round"></line>
+                <line x1="34" y1="42" x2="62" y2="42" stroke="#D5C2C5" stroke-width="2" stroke-linecap="round"></line>
+                <line x1="34" y1="52" x2="52" y2="52" stroke="#D5C2C5" stroke-width="2" stroke-linecap="round"></line>
+                <path d="M48 69C48 69 40 64 40 59.5C40 57.3 41.7 55.5 43.8 55.5C45.2 55.5 46.5 56.2 48 57.5C49.5 56.2 50.8 55.5 52.2 55.5C54.3 55.5 56 57.3 56 59.5C56 64 48 69 48 69Z" fill="#834F5D"></path>
+                <circle cx="20" cy="28" r="5" fill="#F4D8DC" stroke="#834F5D" stroke-width="1.5"></circle>
+                <circle cx="76" cy="66" r="6" fill="#E9E1F1" stroke="#834F5D" stroke-width="1.5"></circle>
+                <path d="M72 22C75 19 80 20 80 24C80 27 76 29 73 27" stroke="#834F5D" stroke-width="1.5" stroke-linecap="round"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Collapsible Section Navigation -->
+      <div class="lg:hidden bg-surface-card border border-outline rounded-lg scrapbook-shadow overflow-hidden">
+        <button id="mobile-toc-toggle" type="button" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-left" aria-expanded="false">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">toc</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Table of Contents (18 Sections)</span>
+          </div>
+          <span id="mobile-toc-chevron" class="material-symbols-outlined text-xl text-on-surface-muted transition-transform" aria-hidden="true">expand_more</span>
+        </button>
+        <nav id="mobile-toc-list" hidden aria-label="Mobile terms sections" class="px-gutter-md pb-gutter-md pt-gutter-xs border-t border-outline grid grid-cols-1 sm:grid-cols-2 gap-1">
+          <a href="#sec-1" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">1. Introduction</a>
+          <a href="#sec-2" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">2. Acceptance of Terms</a>
+          <a href="#sec-3" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">3. Eligibility</a>
+          <a href="#sec-4" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">4. User Accounts &amp; Security</a>
+          <a href="#sec-5" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">5. Use of PITARA Services</a>
+          <a href="#sec-6" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">6. Digital Gifts &amp; Content</a>
+          <a href="#sec-7" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">7. QR Code &amp; Gift Sharing</a>
+          <a href="#sec-8" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">8. Memories Bucket &amp; Data</a>
+          <a href="#sec-9" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">9. User Responsibilities</a>
+          <a href="#sec-10" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">10. Prohibited Activities</a>
+          <a href="#sec-11" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">11. Intellectual Property</a>
+          <a href="#sec-12" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">12. Third-Party Services</a>
+          <a href="#sec-13" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">13. Service Availability</a>
+          <a href="#sec-14" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">14. Limitation of Liability</a>
+          <a href="#sec-15" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">15. Suspension &amp; Termination</a>
+          <a href="#sec-16" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">16. Changes to These Terms</a>
+          <a href="#sec-17" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">17. Governing Law</a>
+          <a href="#sec-18" class="py-1.5 text-body-sm font-body text-on-surface-muted hover:text-primary">18. Contact Information</a>
+        </nav>
+      </div>
+
+      <!-- Main Legal Document Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- 4. Sticky Table of Contents (Desktop) -->
+        <aside class="hidden lg:block lg:col-span-4 lg:sticky lg:top-8">
+          <div class="bg-surface-card border border-outline rounded-lg p-gutter-lg scrapbook-shadow flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline">
+              <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Table of Contents</span>
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">18 Sections</span>
+            </div>
+
+            <nav aria-label="Terms sections" class="flex flex-col gap-0.5 max-h-[665px] overflow-y-auto pr-1" data-stitch-vh="max-h-[665px]===max-h-[65vh]">
+              <a href="#sec-1" data-target="sec-1" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body bg-surface-blush/55 text-primary font-bold transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">01</span><span>Introduction</span>
+              </a>
+              <a href="#sec-2" data-target="sec-2" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body text-on-surface-muted hover:bg-surface-blush/40 hover:text-primary transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">02</span><span>Acceptance of Terms</span>
+              </a>
+              <a href="#sec-3" data-target="sec-3" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body text-on-surface-muted hover:bg-surface-blush/40 hover:text-primary transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">03</span><span>Eligibility</span>
+              </a>
+              <a href="#sec-4" data-target="sec-4" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body text-on-surface-muted hover:bg-surface-blush/40 hover:text-primary transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">04</span><span>User Accounts &amp; Security</span>
+              </a>
+              <a href="#sec-5" data-target="sec-5" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body text-on-surface-muted hover:bg-surface-blush/40 hover:text-primary transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">05</span><span>Use of PITARA Services</span>
+              </a>
+              <a href="#sec-6" data-target="sec-6" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body text-on-surface-muted hover:bg-surface-blush/40 hover:text-primary transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">06</span><span>Digital Gifts &amp; Content</span>
+              </a>
+              <a href="#sec-7" data-target="sec-7" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body text-on-surface-muted hover:bg-surface-blush/40 hover:text-primary transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">07</span><span>QR Code &amp; Gift Sharing</span>
+              </a>
+              <a href="#sec-8" data-target="sec-8" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body text-on-surface-muted hover:bg-surface-blush/40 hover:text-primary transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">08</span><span>Memories Bucket &amp; Data</span>
+              </a>
+              <a href="#sec-9" data-target="sec-9" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body text-on-surface-muted hover:bg-surface-blush/40 hover:text-primary transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">09</span><span>User Responsibilities</span>
+              </a>
+              <a href="#sec-10" data-target="sec-10" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body text-on-surface-muted hover:bg-surface-blush/40 hover:text-primary transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">10</span><span>Prohibited Activities</span>
+              </a>
+              <a href="#sec-11" data-target="sec-11" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body text-on-surface-muted hover:bg-surface-blush/40 hover:text-primary transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">11</span><span>Intellectual Property</span>
+              </a>
+              <a href="#sec-12" data-target="sec-12" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body text-on-surface-muted hover:bg-surface-blush/40 hover:text-primary transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">12</span><span>Third-Party Services</span>
+              </a>
+              <a href="#sec-13" data-target="sec-13" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body text-on-surface-muted hover:bg-surface-blush/40 hover:text-primary transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">13</span><span>Service Availability</span>
+              </a>
+              <a href="#sec-14" data-target="sec-14" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body text-on-surface-muted hover:bg-surface-blush/40 hover:text-primary transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">14</span><span>Limitation of Liability</span>
+              </a>
+              <a href="#sec-15" data-target="sec-15" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body text-on-surface-muted hover:bg-surface-blush/40 hover:text-primary transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">15</span><span>Suspension &amp; Termination</span>
+              </a>
+              <a href="#sec-16" data-target="sec-16" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body text-on-surface-muted hover:bg-surface-blush/40 hover:text-primary transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">16</span><span>Changes to These Terms</span>
+              </a>
+              <a href="#sec-17" data-target="sec-17" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body text-on-surface-muted hover:bg-surface-blush/40 hover:text-primary transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">17</span><span>Governing Law &amp; Jurisdiction</span>
+              </a>
+              <a href="#sec-18" data-target="sec-18" class="toc-link px-gutter-sm py-1.5 rounded text-body-sm font-body text-on-surface-muted hover:bg-surface-blush/40 hover:text-primary transition-colors flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary tabular-nums w-5">18</span><span>Contact Information</span>
+              </a>
+            </nav>
+
+            <div class="pt-gutter-sm border-t border-outline">
+              <a href="#top" class="inline-flex items-center gap-1.5 font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_upward</span>
+                <span>Back to top</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- 5. Terms & Conditions Content -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+
+          <!-- Legal Document Card -->
+          <div class="bg-surface-card border border-outline rounded-xl p-gutter-lg sm:p-gutter-xl scrapbook-shadow divide-y divide-outline">
+
+            <!-- 1. Introduction -->
+            <section id="sec-1" class="term-section pb-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">1. Introduction</h2>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                Welcome to PITARA. PITARA is a digital platform designed to help users create, personalise, share and preserve meaningful digital gifts and memories. These Terms &amp; Conditions govern your access to and use of our website and services.
+              </p>
+            </section>
+
+            <!-- 2. Acceptance of Terms -->
+            <section id="sec-2" class="term-section py-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">2. Acceptance of Terms</h2>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                By accessing or using PITARA, you agree to these Terms &amp; Conditions and our Privacy Policy. If you do not agree, please discontinue using the platform.
+              </p>
+            </section>
+
+            <!-- 3. Eligibility -->
+            <section id="sec-3" class="term-section py-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">3. Eligibility</h2>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                Users must meet the minimum legal age required to enter into a binding agreement in their jurisdiction. Users who are minors may use the platform only where legally permitted and with appropriate parental or guardian involvement.
+              </p>
+            </section>
+
+            <!-- 4. User Accounts and Security -->
+            <section id="sec-4" class="term-section py-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">4. User Accounts and Security</h2>
+              <ul class="font-body text-body-md text-on-surface-muted max-w-prose list-disc pl-5 flex flex-col gap-1">
+                <li>Users must provide accurate information when creating an account.</li>
+                <li>Users are responsible for maintaining the confidentiality of their login credentials.</li>
+                <li>Users must notify PITARA if they suspect unauthorised account access.</li>
+                <li>Account sharing or impersonation may be restricted.</li>
+              </ul>
+            </section>
+
+            <!-- 5. Use of PITARA Services -->
+            <section id="sec-5" class="term-section py-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">5. Use of PITARA Services</h2>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                PITARA may provide digital flower bouquets, personalised love letters, digital gifts, QR-based gift sharing and Memories Bucket features. Features may change, be updated or become unavailable as the platform evolves.
+              </p>
+            </section>
+
+            <!-- 6. Digital Gifts and Personalised Content -->
+            <section id="sec-6" class="term-section py-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">6. Digital Gifts and Personalised Content</h2>
+              <ul class="font-body text-body-md text-on-surface-muted max-w-prose list-disc pl-5 flex flex-col gap-1">
+                <li>Users are responsible for the text, images, recordings and other content they submit.</li>
+                <li>Users must have the necessary rights and permissions to upload and share content.</li>
+                <li>PITARA does not permit abusive, threatening, unlawful or infringing content.</li>
+                <li>Users should review personalised gifts before sharing them.</li>
+              </ul>
+            </section>
+
+            <!-- 7. QR Code and Gift Sharing -->
+            <section id="sec-7" class="term-section py-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">7. QR Code and Gift Sharing</h2>
+              <ul class="font-body text-body-md text-on-surface-muted max-w-prose list-disc pl-5 flex flex-col gap-1">
+                <li>QR codes and gift links may allow intended recipients to access shared content.</li>
+                <li>Users should share gift links only with people they intend to receive the gift.</li>
+                <li>Users are responsible for managing access to their shared gifts.</li>
+                <li>PITARA may restrict access to content that violates these terms.</li>
+              </ul>
+            </section>
+
+            <!-- 8. Memories Bucket and Personal Data -->
+            <section id="sec-8" class="term-section py-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">8. Memories Bucket and Personal Data</h2>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                The Memories Bucket is intended to help users preserve personal memories and meaningful content. Please review our Privacy Policy for details about collection, storage, processing, retention and deletion of personal information (<span class="font-label text-label-sm text-on-surface">[CONFIRM STORAGE &amp; RETENTION TERMS]</span>).
+              </p>
+            </section>
+
+            <!-- 9. User Responsibilities -->
+            <section id="sec-9" class="term-section py-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">9. User Responsibilities</h2>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose" data-design-text-token="body-md">Users agree to:</p>
+              <ul class="font-body text-body-md text-on-surface-muted max-w-prose list-disc pl-5 flex flex-col gap-1">
+                <li>Use PITARA lawfully and respectfully.</li>
+                <li>Provide accurate account information.</li>
+                <li>Respect other people&#39;s privacy and intellectual property.</li>
+                <li>Avoid unauthorised access to accounts or systems.</li>
+                <li>Avoid disrupting the website or its services.</li>
+              </ul>
+            </section>
+
+            <!-- 10. Prohibited Activities -->
+            <section id="sec-10" class="term-section py-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">10. Prohibited Activities</h2>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose" data-design-text-token="body-md">Users must not:</p>
+              <ul class="font-body text-body-md text-on-surface-muted max-w-prose list-disc pl-5 flex flex-col gap-1">
+                <li>Upload illegal, harmful, threatening or abusive content.</li>
+                <li>Use PITARA to harass or deceive others.</li>
+                <li>Attempt to hack, disrupt or misuse the platform.</li>
+                <li>Distribute malware or malicious links.</li>
+                <li>Copy or commercially exploit platform content without permission.</li>
+                <li>Impersonate another person.</li>
+              </ul>
+            </section>
+
+            <!-- 11. Intellectual Property -->
+            <section id="sec-11" class="term-section py-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">11. Intellectual Property</h2>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                PITARA&#39;s brand identity, logo, design elements, software and original platform materials are protected by applicable intellectual property laws. Users retain applicable rights in their own uploaded content while granting PITARA only the permissions necessary to operate and provide the services, as described in the Privacy Policy and any applicable content licence.
+              </p>
+            </section>
+
+            <!-- 12. Third-Party Services and Links -->
+            <section id="sec-12" class="term-section py-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">12. Third-Party Services and Links</h2>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                PITARA may use or link to third-party services. Their availability, policies and practices are governed by their respective terms and privacy policies.
+              </p>
+            </section>
+
+            <!-- 13. Service Availability -->
+            <section id="sec-13" class="term-section py-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">13. Service Availability</h2>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                PITARA aims to provide a reliable experience but does not guarantee uninterrupted or error-free availability. Maintenance, technical issues and circumstances beyond our control may affect access.
+              </p>
+            </section>
+
+            <!-- 14. Limitation of Liability -->
+            <section id="sec-14" class="term-section py-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">14. Limitation of Liability</h2>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                To the extent permitted by applicable law, PITARA is not liable for indirect, incidental or consequential damages arising from your use of the platform. Nothing in these Terms excludes or limits any liability that cannot legally be excluded under applicable law.
+              </p>
+            </section>
+
+            <!-- 15. Suspension and Termination -->
+            <section id="sec-15" class="term-section py-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">15. Suspension and Termination</h2>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                PITARA may restrict or suspend access where users violate these terms, misuse services or create security risks, subject to applicable law.
+              </p>
+            </section>
+
+            <!-- 16. Changes to These Terms -->
+            <section id="sec-16" class="term-section py-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">16. Changes to These Terms</h2>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                PITARA may update these Terms &amp; Conditions from time to time. Updated terms will be published on this page with a revised Last Updated date.
+              </p>
+            </section>
+
+            <!-- 17. Governing Law and Jurisdiction -->
+            <section id="sec-17" class="term-section py-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">17. Governing Law and Jurisdiction</h2>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                These Terms &amp; Conditions are proposed to be governed by the laws of India, subject to review by a qualified Indian legal professional. Courts of <span class="font-label text-label-sm text-on-surface">[CONFIRM CITY / JURISDICTION, INDIA]</span> and <span class="font-label text-label-sm text-on-surface">[CONFIRM DISPUTE-RESOLUTION DETAILS]</span> will apply once finalized.
+              </p>
+            </section>
+
+            <!-- 18. Contact Information -->
+            <section id="sec-18" class="term-section pt-gutter-lg flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">18. Contact Information</h2>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                For questions about these Terms &amp; Conditions, please reach out to the PITARA support team through our <a href="#contact-us" class="font-label text-label-md text-primary hover:underline">Contact Us</a> page.
+              </p>
+            </section>
+
+          </div>
+
+          <!-- 6. Important Notice Section -->
+          <section class="rounded-xl border border-outline bg-surface-lavender/55 p-gutter-lg sm:p-gutter-xl scrapbook-shadow flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-2xl text-primary shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">A Little Note Before You Begin</h2>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                By using PITARA, you acknowledge that you have read and understood these Terms &amp; Conditions and our Privacy Policy.
+              </p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- 7. Closing Section -->
+      <section class="rounded-xl border border-outline bg-surface-blush/45 p-gutter-lg sm:p-gutter-xl lg:p-12 text-center flex flex-col items-center gap-gutter-md scrapbook-shadow">
+        <span class="material-symbols-outlined text-3xl text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volunteer_activism</span>
+        <h2 class="font-headline text-headline-lg text-on-surface text-balance max-w-xl" data-design-text-token="headline-lg">
+          Made with Care. Shared with Love.
+        </h2>
+        <p class="font-body text-body-md text-on-surface-muted max-w-lg text-pretty" data-design-text-token="body-md">
+          Thank you for being part of PITARA. We&#39;re happy to help you turn little moments into meaningful memories.
+        </p>
+        <div class="pt-gutter-xs flex flex-wrap items-center justify-center gap-gutter-md">
+          <a href="#explore-pitara" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore PITARA</span>
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="#contact-us" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-3 rounded border border-outline bg-surface-card text-on-surface hover:bg-surface transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Contact Support</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 8. Footer -->
+      <footer class="pt-gutter-lg border-t border-outline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">PITARA</span>
+          <span class="font-body text-body-sm italic text-on-surface-muted" data-design-text-token="body-sm">Little things, deeply felt.</span>
+        </div>
+
+        <nav aria-label="Footer links" class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm">
+          <a href="#home" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors" data-design-text-token="body-sm">Home</a>
+          <a href="#about" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors" data-design-text-token="body-sm">About Us</a>
+          <a href="#memories-bucket" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors" data-design-text-token="body-sm">Memories Bucket</a>
+          <a href="#privacy-policy" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors" data-design-text-token="body-sm">Privacy Policy</a>
+          <a href="#top" class="font-label text-label-sm text-primary" aria-current="page" data-design-text-token="label-sm">Terms &amp; Conditions</a>
+          <a href="#contact-us" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors" data-design-text-token="body-sm">Contact Us</a>
+        </nav>
+      </footer>
+
+    </main>
+
+    <!-- 9. Preserved 5-Item Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-40 bg-surface-card/95 border-t border-outline">
+      <div class="max-w-3xl mx-auto px-gutter-sm sm:px-gutter-lg h-20 grid grid-cols-5 items-center">
+        <a href="#dashboard" class="flex flex-col items-center justify-center gap-1 text-on-surface-muted hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">Dashboard</span>
+        </a>
+
+        <a href="#lakshmi-shrungar" class="flex flex-col items-center justify-center gap-1 text-on-surface-muted hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">spa</span>
+          <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">Lakshmi Shrungar</span>
+        </a>
+
+        <div class="flex flex-col items-center justify-center -mt-5">
+          <a href="#gifts" class="w-14 h-14 rounded-full bg-primary text-on-primary ring-4 ring-surface-blush flex items-center justify-center scrapbook-shadow hover:bg-primary-hover transition-colors" aria-label="Gifts">
+            <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">redeem</span>
+          </a>
+          <span class="font-label text-label-sm text-primary mt-1" data-design-text-token="label-sm">Gifts</span>
+        </div>
+
+        <a href="#trivara-store" class="flex flex-col items-center justify-center gap-1 text-on-surface-muted hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">storefront</span>
+          <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">Trivara Store</span>
+        </a>
+
+        <a href="#account" class="flex flex-col items-center justify-center gap-1 text-on-surface-muted hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">My Account</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    // Mobile TOC toggle
+    const mobileToggle = document.getElementById('mobile-toc-toggle');
+    const mobileList = document.getElementById('mobile-toc-list');
+    const mobileChevron = document.getElementById('mobile-toc-chevron');
+
+    mobileToggle?.addEventListener('click', () => {
+      const expanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+      mobileToggle.setAttribute('aria-expanded', String(!expanded));
+      mobileList.hidden = expanded;
+      mobileChevron?.classList.toggle('rotate-180', !expanded);
+    });
+
+    // Close mobile TOC after picking a section
+    mobileList?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileToggle?.setAttribute('aria-expanded', 'false');
+        mobileList.hidden = true;
+        mobileChevron?.classList.remove('rotate-180');
+      });
+    });
+
+    // Active section indicator on desktop TOC
+    const tocLinks = document.querySelectorAll('.toc-link');
+    function setActiveToc(id) {
+      tocLinks.forEach((link) => {
+        const isMatch = link.dataset.target === id;
+        link.classList.toggle('bg-surface-blush/55', isMatch);
+        link.classList.toggle('text-primary', isMatch);
+        link.classList.toggle('font-bold', isMatch);
+        link.classList.toggle('text-on-surface-muted', !isMatch);
+      });
+    }
+
+    tocLinks.forEach((link) => {
+      link.addEventListener('click', () => setActiveToc(link.dataset.target));
+    });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries.find((e) => e.isIntersecting);
+        if (visible) setActiveToc(visible.target.id);
+      }, { rootMargin: '-20% 0px -65% 0px' });
+      document.querySelectorAll('.term-section').forEach((sec) => observer.observe(sec));
+    }
+  </script>
+
+
+</body></html>

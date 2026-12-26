@@ -1,0 +1,490 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PITARA — Contact Us</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FFF9F2',
+        'blush-pink': '#F4D8DC',
+        'dusty-rose': '#D99BAA',
+        'lavender': '#E9E1F1',
+        'dark-brown': '#463B3A',
+        'primary': '#834F5D',
+        'on-primary': '#FFF9F2',
+        'primary-hover': '#683846',
+        'surface': '#FFF9F2',
+        'surface-card': '#FFFFFF',
+        'surface-blush': '#F4D8DC',
+        'surface-lavender': '#E9E1F1',
+        'on-surface': '#463B3A',
+        'on-surface-muted': '#685B5A',
+        'outline': '#D5C2C5',
+        'outline-strong': '#B9A7AA',
+        'danger': '#BA1A1A',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['42px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['19px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .scrapbook-shadow { box-shadow: 0 10px 28px -10px rgba(70, 59, 58, 0.09), 0 2px 6px -1px rgba(70, 59, 58, 0.04); }
+    @keyframes fade-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-enter { animation: fade-rise 380ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .animate-enter { animation: none; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-surface-blush selection:text-on-surface">
+  <div class="min-h-[1024px] flex flex-col pb-28" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Minimal Navigation Bar -->
+    <header class="border-b border-outline bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-headline-md text-on-surface tracking-wide" data-design-text-token="headline-md">PITARA</span>
+          <span class="h-3.5 w-px bg-outline hidden sm:inline-block" aria-hidden="true"></span>
+          <span class="font-body text-body-sm italic text-on-surface-muted hidden sm:inline" data-design-text-token="body-sm">Little things, deeply felt.</span>
+        </div>
+
+        <nav aria-label="Top navigation" class="flex items-center gap-gutter-md sm:gap-gutter-lg">
+          <a href="#home" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors" data-design-text-token="body-sm">Home</a>
+          <a href="#create-gift" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors" data-design-text-token="body-sm">Create a Gift</a>
+          <a href="#about-pitara" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors" data-design-text-token="body-sm">About PITARA</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-xl py-gutter-lg lg:py-section flex flex-col gap-section animate-enter">
+
+      <!-- 2. Hero Section -->
+      <section class="rounded-xl overflow-hidden border border-outline bg-surface-card scrapbook-shadow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-6 p-gutter-lg sm:p-gutter-xl lg:p-12 flex flex-col gap-gutter-md">
+            <span class="self-start inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface px-gutter-md py-1 rounded-full bg-surface-blush/70 border border-outline" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mail</span>
+              <span>Contact PITARA</span>
+            </span>
+            <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              We’re Just a Message Away.
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-lg">
+              Have a question, need a little help, or simply want to share something with us? We&#39;d love to hear from you.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 h-60 sm:h-72 lg:h-full min-h-72 bg-surface-blush/30">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAqmtr8an6o5DQFxQG7WKDcn7L9W_X1QX3nnA4m-6LJkjq4s545jXi0kI_dq0YORkMFsxgI08CF9TNg-fSj0LkgmiLHhclgFOtJinpbYxuW6SFKxdCSHYK7pTJCNPBfAKcu_AzxP6PGBz3haWQ8A-ilMGty6Zzli0b74g3eq3ge4XFmRUDO7scpnMcFx2azBPlhjOl09dL63cpfDr_plLV_ZbaXXPvvGrB3FtUyHMd2QKaw_lQCbXEDeAdm05S7Mnc1" alt="A cream linen envelope sealed with a dusty rose wax heart surrounded by pressed blush peonies and lavender" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Contact Form + 4. Other Ways to Connect -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Contact Form Card -->
+        <div class="lg:col-span-7 bg-surface-card border border-outline rounded-xl p-gutter-lg sm:p-gutter-xl scrapbook-shadow">
+          <div class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-outline">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Send Us a Note</h2>
+            <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+              Fill out the fields below to preview your message. Backend delivery will be active once connected to your PITARA support endpoint.
+            </p>
+          </div>
+
+          <form id="contact-form" novalidate class="mt-gutter-lg flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="full-name" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+                  Full Name <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <input id="full-name" name="fullName" type="text" required placeholder="Your full name" class="w-full px-gutter-md py-2.5 rounded bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted/70 font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <p id="err-name" hidden role="alert" class="font-body text-body-sm text-danger" data-design-text-token="body-sm">
+                  Please enter your full name.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="email-address" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+                  Email Address <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <input id="email-address" name="email" type="email" required placeholder="you@domain.com" class="w-full px-gutter-md py-2.5 rounded bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted/70 font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <p id="err-email" hidden role="alert" class="font-body text-body-sm text-danger" data-design-text-token="body-sm">
+                  Please enter a valid email address.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="subject-select" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+                Subject <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <select id="subject-select" name="subject" required class="w-full px-gutter-md py-2.5 rounded bg-surface border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <option value>Choose a topic...</option>
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Gift Creation Help">Gift Creation Help</option>
+                <option value="QR Code or Gift Sharing Issue">QR Code or Gift Sharing Issue</option>
+                <option value="Memories Bucket Support">Memories Bucket Support</option>
+                <option value="Account or Login Help">Account or Login Help</option>
+                <option value="Feedback &amp; Suggestions">Feedback &amp; Suggestions</option>
+                <option value="Other">Other</option>
+              </select>
+              <p id="err-subject" hidden role="alert" class="font-body text-body-sm text-danger" data-design-text-token="body-sm">
+                Please select a subject for your message.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="your-message" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+                Your Message <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <textarea id="your-message" name="message" rows="5" required placeholder="Write your note, question, or feedback here..." class="w-full px-gutter-md py-2.5 rounded bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted/70 font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20"></textarea>
+              <p id="err-message" hidden role="alert" class="font-body text-body-sm text-danger" data-design-text-token="body-sm">
+                Please write a short message before sending.
+              </p>
+            </div>
+
+            <!-- Form-level Validation Summary -->
+            <div id="form-error-banner" hidden role="alert" class="p-gutter-md rounded-md bg-surface-blush/50 border border-danger/40 flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-lg text-danger shrink-0" aria-hidden="true">error</span>
+              <span class="font-body text-body-sm text-danger" data-design-text-token="body-sm">Please complete all required fields highlighted above.</span>
+            </div>
+
+            <!-- Success State (UI Preview Only) -->
+            <div id="form-success-banner" hidden role="status" class="p-gutter-md rounded-md bg-surface-lavender/60 border border-outline flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-xl text-primary shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mark_email_read</span>
+              <div class="flex flex-col gap-1">
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+                  Your message has found its way to us. We&#39;ll be in touch soon!
+                </p>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                  Preview confirmation shown for interface demonstration; connect a backend handler to transmit messages.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-gutter-xs flex items-center justify-between gap-gutter-md">
+              <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Send Your Message ♡</span>
+              </button>
+              <span class="font-body text-body-sm text-on-surface-muted hidden sm:inline" data-design-text-token="body-sm">
+                Fields marked * are required
+              </span>
+            </div>
+          </form>
+        </div>
+
+        <!-- 4. Other Ways to Connect (3 Info Cards) -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase tracking-wider text-primary" data-design-text-token="label-sm">
+              Other Ways to Connect
+            </span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+              Reach the Right Team
+            </h2>
+          </div>
+
+          <article class="bg-surface-card border border-outline rounded-lg p-gutter-lg scrapbook-shadow hover:-translate-y-0.5 transition-transform duration-state-change flex items-start gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-surface-blush/70 border border-outline flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl text-primary" aria-hidden="true">chat_bubble_outline</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">General Questions</h3>
+              <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+                For questions about PITARA and its features.
+              </p>
+              <span class="mt-1 font-label text-label-sm text-primary" data-design-text-token="label-sm">[OFFICIAL GENERAL EMAIL]</span>
+            </div>
+          </article>
+
+          <article class="bg-surface-card border border-outline rounded-lg p-gutter-lg scrapbook-shadow hover:-translate-y-0.5 transition-transform duration-state-change flex items-start gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-surface-lavender/80 border border-outline flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl text-primary" aria-hidden="true">support_agent</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Technical Support</h3>
+              <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+                Having trouble creating a gift, sharing a QR code, or accessing your account? We&#39;re here to help.
+              </p>
+              <span class="mt-1 font-label text-label-sm text-primary" data-design-text-token="label-sm">[OFFICIAL SUPPORT EMAIL]</span>
+            </div>
+          </article>
+
+          <article class="bg-surface-card border border-outline rounded-lg p-gutter-lg scrapbook-shadow hover:-translate-y-0.5 transition-transform duration-state-change flex items-start gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-surface-blush/70 border border-outline flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl text-primary" aria-hidden="true">lightbulb</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Feedback &amp; Suggestions</h3>
+              <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+                Your ideas help us make PITARA more meaningful.
+              </p>
+              <span class="mt-1 font-label text-label-sm text-primary" data-design-text-token="label-sm">[OFFICIAL FEEDBACK EMAIL]</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Frequently Asked Questions (Compact Accordion) -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <span class="font-label text-label-sm uppercase tracking-wider text-primary" data-design-text-token="label-sm">
+            Frequently Asked Questions
+          </span>
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Quick Answers Before You Write
+          </h2>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-xl divide-y divide-outline scrapbook-shadow overflow-hidden">
+          <!-- FAQ 1 -->
+          <div class="faq-item">
+            <button type="button" class="faq-toggle w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-blush/25 transition-colors" aria-expanded="true">
+              <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">How can I create a digital gift?</span>
+              <span class="material-symbols-outlined text-xl text-primary faq-icon rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel px-gutter-lg pb-gutter-md">
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                Open the Gifts tab from your PITARA navigation to compose a personalised typewriter love letter or arrange a digital flower bouquet, customize your settings, and preview it before sharing.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item">
+            <button type="button" class="faq-toggle w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-blush/25 transition-colors" aria-expanded="false">
+              <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">How does QR-based gift sharing work?</span>
+              <span class="material-symbols-outlined text-xl text-primary faq-icon transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel hidden px-gutter-lg pb-gutter-md">
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                Once your gift or shareable memory is ready, PITARA generates a private link and QR code that your partner can scan or open to reveal the keepsake.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item">
+            <button type="button" class="faq-toggle w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-blush/25 transition-colors" aria-expanded="false">
+              <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">What is the Memories Bucket?</span>
+              <span class="material-symbols-outlined text-xl text-primary faq-icon transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel hidden px-gutter-lg pb-gutter-md">
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                Your Memories Bucket is a personal digital scrapbook inside your PITARA account where you can save, organize, favorite, and revisit photos, love letters, anniversaries, and received gifts.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item">
+            <button type="button" class="faq-toggle w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-blush/25 transition-colors" aria-expanded="false">
+              <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">I am having trouble logging into my account. What should I do?</span>
+              <span class="material-symbols-outlined text-xl text-primary faq-icon transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel hidden px-gutter-lg pb-gutter-md">
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                Try the &#34;Forgot password?&#34; option on the login page (<span class="font-label text-label-sm text-on-surface">[CONFIRM RESET FLOW]</span>), or select &#34;Account or Login Help&#34; in the contact form above to reach <span class="font-label text-label-sm text-on-surface">[OFFICIAL SUPPORT EMAIL]</span>.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item">
+            <button type="button" class="faq-toggle w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-blush/25 transition-colors" aria-expanded="false">
+              <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">How can I report a technical issue?</span>
+              <span class="material-symbols-outlined text-xl text-primary faq-icon transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel hidden px-gutter-lg pb-gutter-md">
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                Choose &#34;QR Code or Gift Sharing Issue&#34; or &#34;Memories Bucket Support&#34; in the form above, or email <span class="font-label text-label-sm text-on-surface">[OFFICIAL SUPPORT EMAIL]</span> with a brief description of what happened.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Closing Section -->
+      <section class="rounded-xl border border-outline bg-surface-blush/45 p-gutter-lg sm:p-gutter-xl lg:p-12 text-center flex flex-col items-center gap-gutter-md scrapbook-shadow">
+        <span class="material-symbols-outlined text-3xl text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+        <h2 class="font-headline text-headline-lg text-on-surface text-balance max-w-xl" data-design-text-token="headline-lg">
+          Every Little Thought Matters.
+        </h2>
+        <p class="font-body text-body-md text-on-surface-muted max-w-lg text-pretty" data-design-text-token="body-md">
+          Whether it&#39;s a question, an idea, or a little note of appreciation, we&#39;re always happy to hear from you.
+        </p>
+        <a href="#create-gift" class="mt-gutter-xs inline-flex items-center gap-gutter-sm px-gutter-xl py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Create a Little Surprise</span>
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+
+      <!-- 7. Footer -->
+      <footer class="pt-gutter-lg border-t border-outline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">PITARA</span>
+          <span class="font-body text-body-sm italic text-on-surface-muted" data-design-text-token="body-sm">Little things, deeply felt.</span>
+        </div>
+
+        <nav aria-label="Footer links" class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm">
+          <a href="#home" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors" data-design-text-token="body-sm">Home</a>
+          <a href="#about" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors" data-design-text-token="body-sm">About Us</a>
+          <a href="#memories-bucket" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors" data-design-text-token="body-sm">Memories Bucket</a>
+          <a href="#privacy-policy" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors" data-design-text-token="body-sm">Privacy Policy</a>
+          <a href="#terms" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors" data-design-text-token="body-sm">Terms &amp; Conditions</a>
+          <a href="#contact" class="font-label text-label-sm text-primary" aria-current="page" data-design-text-token="label-sm">Contact Us</a>
+        </nav>
+      </footer>
+
+    </main>
+
+    <!-- 8. Preserved 5-Item Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-40 bg-surface-card/95 border-t border-outline">
+      <div class="max-w-3xl mx-auto px-gutter-sm sm:px-gutter-lg h-20 grid grid-cols-5 items-center">
+        <a href="#dashboard" class="flex flex-col items-center justify-center gap-1 text-on-surface-muted hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">Dashboard</span>
+        </a>
+
+        <a href="#lakshmi-shrungar" class="flex flex-col items-center justify-center gap-1 text-on-surface-muted hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">spa</span>
+          <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">Lakshmi Shrungar</span>
+        </a>
+
+        <div class="flex flex-col items-center justify-center -mt-5">
+          <a href="#gifts" class="w-14 h-14 rounded-full bg-primary text-on-primary ring-4 ring-surface-blush flex items-center justify-center scrapbook-shadow hover:bg-primary-hover transition-colors" aria-label="Gifts">
+            <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">redeem</span>
+          </a>
+          <span class="font-label text-label-sm text-primary mt-1" data-design-text-token="label-sm">Gifts</span>
+        </div>
+
+        <a href="#trivara-store" class="flex flex-col items-center justify-center gap-1 text-on-surface-muted hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">storefront</span>
+          <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">Trivara Store</span>
+        </a>
+
+        <a href="#account" class="flex flex-col items-center justify-center gap-1 text-on-surface-muted hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">My Account</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    // Contact form validation + preview success state
+    const form = document.getElementById('contact-form');
+    const nameInput = document.getElementById('full-name');
+    const emailInput = document.getElementById('email-address');
+    const subjectSelect = document.getElementById('subject-select');
+    const messageInput = document.getElementById('your-message');
+
+    const errName = document.getElementById('err-name');
+    const errEmail = document.getElementById('err-email');
+    const errSubject = document.getElementById('err-subject');
+    const errMessage = document.getElementById('err-message');
+    const errorBanner = document.getElementById('form-error-banner');
+    const successBanner = document.getElementById('form-success-banner');
+
+    function setFieldError(el, errEl, hasError) {
+      el.classList.toggle('border-danger', hasError);
+      el.setAttribute('aria-invalid', String(hasError));
+      errEl.hidden = !hasError;
+    }
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInvalid = !nameInput.value.trim();
+      const emailInvalid = !emailInput.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+      const subjectInvalid = !subjectSelect.value;
+      const messageInvalid = !messageInput.value.trim();
+
+      setFieldError(nameInput, errName, nameInvalid);
+      setFieldError(emailInput, errEmail, emailInvalid);
+      setFieldError(subjectSelect, errSubject, subjectInvalid);
+      setFieldError(messageInput, errMessage, messageInvalid);
+
+      const hasAnyError = nameInvalid || emailInvalid || subjectInvalid || messageInvalid;
+      errorBanner.hidden = !hasAnyError;
+      successBanner.hidden = hasAnyError;
+
+      if (!hasAnyError) {
+        form.reset();
+      }
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        const panel = btn.parentElement.querySelector('.faq-panel');
+        const icon = btn.querySelector('.faq-icon');
+        btn.setAttribute('aria-expanded', String(!expanded));
+        if (panel) panel.classList.toggle('hidden', expanded);
+        if (icon) icon.classList.toggle('rotate-180', !expanded);
+      });
+    });
+  </script>
+
+
+</body></html>

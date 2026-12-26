@@ -32,7 +32,7 @@ import api, {
 function App() {
   const [currentPage, setCurrentPage] = useState("home");
 
-  // User authentication
+  // Authentication state
   const [user, setUser] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem("pitara_user")) || null;
@@ -41,7 +41,11 @@ function App() {
     }
   });
 
-  // Existing bouquet states
+  const [authLoading, setAuthLoading] = useState(
+    Boolean(localStorage.getItem("pitara_token"))
+  );
+
+  // Bouquet states
   const [selectedFlowers, setSelectedFlowers] = useState([]);
   const [bouquetDesign, setBouquetDesign] = useState(null);
   const [giftMessage, setGiftMessage] = useState(null);
@@ -59,7 +63,7 @@ function App() {
   const [loadingGift, setLoadingGift] = useState(Boolean(giftId));
   const [giftError, setGiftError] = useState("");
 
-  // Browser navigation
+  // Browser history initialization
   useEffect(() => {
     const existingState = window.history.state || {};
 
@@ -90,7 +94,7 @@ function App() {
 
   // Navigation
   const navigateTo = (page) => {
-    if (page === currentPage) return;
+    if (!page || page === currentPage) return;
 
     window.history.pushState(
       {
@@ -116,15 +120,22 @@ function App() {
     }
   };
 
-  // Restore login session after refreshing website
+  // Restore login session after refreshing
   useEffect(() => {
+    let active = true;
+
     const token = localStorage.getItem("pitara_token");
 
-    if (!token) return;
+    if (!token) {
+      setAuthLoading(false);
+      return;
+    }
 
     const restoreSession = async () => {
       try {
         const userData = await getCurrentUser();
+
+        if (!active) return;
 
         setUser(userData);
 
@@ -146,36 +157,63 @@ function App() {
       } catch (error) {
         console.error("Unable to restore login session:", error);
 
+        if (!active) return;
+
         localStorage.removeItem("pitara_token");
         localStorage.removeItem("pitara_user");
 
         setUser(null);
+      } finally {
+        if (active) {
+          setAuthLoading(false);
+        }
       }
     };
 
     restoreSession();
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Fetch shared gift
   useEffect(() => {
     if (!giftId) return;
 
+    let active = true;
+
     const fetchGift = async () => {
       try {
         const response = await api.get(`/gifts/${giftId}/`);
-        setSharedGift(response.data.gift_data);
+
+        if (!active) return;
+
+        if (response.data?.gift_data) {
+          setSharedGift(response.data.gift_data);
+        } else {
+          setGiftError("This gift could not be found.");
+        }
       } catch (error) {
         console.error("Unable to load shared gift:", error);
 
-        setGiftError(
-          "This gift could not be found. Please check the link."
-        );
+        if (active) {
+          setGiftError(
+            "This gift could not be found. Please check the link."
+          );
+        }
       } finally {
-        setLoadingGift(false);
+        if (active) {
+          setLoadingGift(false);
+        }
       }
     };
 
     fetchGift();
+
+    return () => {
+      active = false;
+    };
   }, [giftId]);
 
   // LOGIN
@@ -183,7 +221,7 @@ function App() {
     try {
       const response = await loginUser(credentials);
 
-      if (response.success) {
+      if (response?.success && response.user) {
         setUser(response.user);
 
         localStorage.setItem(
@@ -192,6 +230,7 @@ function App() {
         );
 
         alert("Welcome back to Pitara! ❤️");
+
         navigateTo("dashboard");
       }
 
@@ -207,7 +246,7 @@ function App() {
     try {
       const response = await registerUser(userData);
 
-      if (response.success) {
+      if (response?.success && response.user) {
         setUser(response.user);
 
         localStorage.setItem(
@@ -216,6 +255,7 @@ function App() {
         );
 
         alert("Your Pitara account has been created! ❤️");
+
         navigateTo("dashboard");
       }
 
@@ -238,7 +278,17 @@ function App() {
     localStorage.removeItem("pitara_user");
 
     setUser(null);
-    navigateTo("home");
+
+    window.history.replaceState(
+      {
+        pitara: true,
+        page: "home",
+      },
+      "",
+      window.location.href
+    );
+
+    setCurrentPage("home");
   };
 
   // Shared recipient experience
@@ -261,6 +311,7 @@ function App() {
           <main className="shared-gift-page">
             <h2>Oops!</h2>
             <p>{giftError || "Gift not found."}</p>
+            <a href="/">Return to Pitara</a>
           </main>
           <Analytics />
         </>
@@ -270,6 +321,19 @@ function App() {
     return (
       <>
         <SharedGift gift={sharedGift} />
+        <Analytics />
+      </>
+    );
+  }
+
+  // Restore authentication before showing protected pages
+  if (authLoading) {
+    return (
+      <>
+        <main className="shared-gift-page">
+          <h2>Welcome back to Pitara ❤️</h2>
+          <p>Restoring your account...</p>
+        </main>
         <Analytics />
       </>
     );
@@ -330,6 +394,7 @@ function App() {
         />
       )}
 
+      {/* FINAL GIFT */}
       {currentPage === "gift-preview" && (
         <FinalGift
           gift={{
